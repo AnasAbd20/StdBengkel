@@ -67,5 +67,11 @@ int countMekanik(ListMekanik L);
 int countKendaraan(ListKendaraan L);
 int countServis(ListServis L);
 
+void insertFirstMekanik(ListMekanik &L, adrMekanik p);
+
+void insertLastKendaraan(ListKendaraan &L, adrKendaraan p);
+
+void insertFirstServis(ListServis &L, adrServis p);
+
 
 #endif // MLL_H_INCLUDED
