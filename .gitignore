@@ -34,3 +34,6 @@
 # folder
 bin/
 obj/
+
+*.depend
+*.layout
