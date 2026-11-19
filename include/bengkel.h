@@ -10,7 +10,9 @@ void createListBengkel(ListMekanik &LM, ListKendaraan &LK, ListServis &LS);
     FS: ...
 */
 
+void orderServis(ListServis &LS, ListKendaraan LK, ListMekanik LM, string platnomor);
 
+void dummy(ListMekanik &LM, ListKendaraan &LK);
 
 void reminderServis(ListKendaraan LK, ListServis LS);
 /*  IS: ...

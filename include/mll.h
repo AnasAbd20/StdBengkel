@@ -1,12 +1,13 @@
 #ifndef MLL_H_INCLUDED
 #define MLL_H_INCLUDED
 #include <iostream>
+#include <string>
 using namespace std;
 
 struct Mekanik{
     string id;
     string nama;
-    string spesialisasi; // misal: "mesin", "body", "kelistrikan"
+    string spesialisasi; // misal: "MESIN", "BODY", "KELISTRIKAN"
 };
 struct Kendaraan{
     string platNomor; // misal: "B1234XYZ"
@@ -15,10 +16,10 @@ struct Kendaraan{
     string pemilik;
 };
 struct Servis{
-    string jenis;
+    string jenis; // sama seperti spesialisasi mekanik, misal: "MESIN", "BODY", "KELISTRIKAN"
     int biayaJasa;
     int biayaSukuCadang;
-    string status; // misal: "selesai", "proses"
+    string status; // misal: "SELESAI", "PROSES" - Default status saat input adalah "PROSES"
     string tanggalServis; // misal: "2023-08-15"
 };
 
@@ -92,13 +93,23 @@ void deleteServisByKendaraan(ListServis &L, string platNomor);
     FS: ...
 */
 
+adrKendaraan findKendaraanByPlatNomor(ListKendaraan L, string platNomor);
+adrMekanik findMekanikBySpesialisasi(ListMekanik L, string spesialisasi);
+adrMekanik findMekanikById(ListMekanik L, string id);
+
+adrServis lastServisByKendaraan(ListServis LS, string platNomor);
+
+int hitungBanyakServisMekanik(ListServis LS, string idMekanik);
+
 int getTahunServis(adrServis p);
 int getBulanServis(adrServis p);
 int getHariServis(adrServis p);
 
 string convertBulan(int bulan);
 
-void lastServisByKendaraan(ListServis LS, string platNomor);
+string convertStrToUpper(string str);
+
+
 
 
 #endif // MLL_H_INCLUDED

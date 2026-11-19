@@ -96,3 +96,62 @@ void insertLastServis(ListServis &L, adrServis p){
     }
 }
 
+
+
+adrKendaraan findKendaraanByPlatNomor(ListKendaraan L, string platNomor){
+    adrKendaraan p = L.first;
+    bool found = false;
+    while(p != nullptr && !found){
+        if(p->info.platNomor == platNomor){
+            found = true;
+        } else {
+            p = p->next;
+        }
+    }
+    return p; // return nullptr if not found
+}
+
+adrMekanik findMekanikBySpesialisasi(ListMekanik L, string spesialisasi){
+    adrMekanik p = L.first;
+    bool found = false;
+    while(p != nullptr && !found){
+        if(p->info.spesialisasi == spesialisasi){
+            found = true;
+        } else {
+            p = p->next;
+        }
+    }
+    return p; // return nullptr if not found
+}
+
+adrMekanik findMekanikById(ListMekanik L, string id){
+    adrMekanik p = L.first;
+    bool found = false;
+    while(p != nullptr && !found){
+        if(p->info.id == id){
+            found = true;
+        } else {
+            p = p->next;
+        }
+    }
+    return p; // return nullptr if not found
+}
+
+int hitungBanyakServisMekanik(ListServis LS, string idMekanik){
+    int count = 0;
+    adrServis p = LS.first;
+    while(p != nullptr){
+        if(p->mekanik->info.id == idMekanik){
+            count++;
+        }
+        p = p->next;
+    }
+    return count;
+}
+
+string convertStrToUpper(string str){
+    for(int i = 0; i < str.length(); i++){
+        str[i] = toupper(str[i]);
+    }
+    return str;
+}
