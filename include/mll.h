@@ -50,6 +50,9 @@ struct ListServis{
 };
 
 void createListMekanik(ListMekanik &L);
+/*  IS: ...
+    FS: ...
+*/
 void createListKendaraan(ListKendaraan &L);
 void createListServis(ListServis &L);
 adrMekanik allocateMekanik(Mekanik x);
