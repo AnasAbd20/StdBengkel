@@ -19,6 +19,7 @@ struct Servis{
     int biayaJasa;
     int biayaSukuCadang;
     string status; // misal: "selesai", "proses"
+    string tanggalServis; // misal: "2023-08-15"
 };
 
 typedef struct elmMekanik *adrMekanik;
@@ -47,6 +48,7 @@ struct ListKendaraan{
 };
 struct ListServis{
     adrServis first;
+    adrServis last;
 };
 
 void createListMekanik(ListMekanik &L);
@@ -71,7 +73,32 @@ void insertFirstMekanik(ListMekanik &L, adrMekanik p);
 
 void insertLastKendaraan(ListKendaraan &L, adrKendaraan p);
 
-void insertFirstServis(ListServis &L, adrServis p);
+void insertLastServis(ListServis &L, adrServis p);
+void insertAfterServis(ListServis &L, adrServis p, adrServis prec);
+
+void deleteFirstMekanik(ListMekanik &L, adrMekanik &p);
+void deleteLastMekanik(ListMekanik &L, adrMekanik &p);
+void deleteAfterMekanik(ListMekanik &L, adrMekanik &p, adrMekanik prec);
+void deleteFirstKendaraan(ListKendaraan &L, adrKendaraan &p);
+void deleteLastKendaraan(ListKendaraan &L, adrKendaraan &p);
+void deleteAfterKendaraan(ListKendaraan &L, adrKendaraan &p, adrKendaraan prec);
+void deleteFirstServis(ListServis &L, adrServis &p);
+void deleteLastServis(ListServis &L, adrServis &p);
+void deleteAfterServis(ListServis &L, adrServis &p, adrServis prec);
+
+void deleteServisByKendaraan(ListServis &L, string platNomor);
+// Bimbang
+/*  IS: ...
+    FS: ...
+*/
+
+int getTahunServis(adrServis p);
+int getBulanServis(adrServis p);
+int getHariServis(adrServis p);
+
+string convertBulan(int bulan);
+
+void lastServisByKendaraan(ListServis LS, string platNomor);
 
 
 #endif // MLL_H_INCLUDED

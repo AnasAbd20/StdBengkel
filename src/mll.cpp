@@ -8,6 +8,7 @@ void createListKendaraan(ListKendaraan &L){
 }
 void createListServis(ListServis &L){
     L.first = nullptr;
+    L.last = nullptr;
 }
 adrMekanik allocateMekanik(Mekanik x){
     adrMekanik p = new elmMekanik;
@@ -85,11 +86,13 @@ void insertLastKendaraan(ListKendaraan &L, adrKendaraan p){
         q->next = p;
     }
 }
-void insertFirstServis(ListServis &L, adrServis p){
+void insertLastServis(ListServis &L, adrServis p){
     if(isEmptyServis(L)){
         L.first = p;
+        L.last = p;
     } else {
-        p->next = L.first;
-        L.first = p;
+        L.last->next = p;
+        L.last = p;
     }
 }
+

@@ -5,6 +5,16 @@
 #include <iostream>
 using namespace std;
 
+void createListBengkel(ListMekanik &LM, ListKendaraan &LK, ListServis &LS);
+/*  IS: ...
+    FS: ...
+*/
 
+
+
+void reminderServis(ListKendaraan LK, ListServis LS);
+/*  IS: ...
+    FS: ...
+*/
 
 #endif // BENGKEL_H_INCLUDED
