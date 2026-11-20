@@ -26,9 +26,11 @@ string convertBulan(int bulan){
         case 10: return "Oktober";
         case 11: return "November";
         case 12: return "Desember";
-        default: return "Tidak Dikenal";
+        default: return "-"; // return "-" if the month is invalid
     }
 }
+
+
 
 string convertStrToUpper(string str){
     for(int i = 0; i < str.length(); i++){

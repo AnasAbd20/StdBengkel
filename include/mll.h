@@ -51,25 +51,23 @@ struct ListServis{
     adrServis first;
     adrServis last;
 };
-
+// List.
 void createListMekanik(ListMekanik &L);
 /*  IS: ...
     FS: ...
 */
 void createListKendaraan(ListKendaraan &L);
 void createListServis(ListServis &L);
+// Allocate
 adrMekanik allocateMekanik(Mekanik x);
 adrKendaraan allocateKendaraan(Kendaraan x);
 adrServis allocateServis(Servis x, adrMekanik m, adrKendaraan k);
-
+// isEmpty
 bool isEmptyMekanik(ListMekanik L);
 bool isEmptyKendaraan(ListKendaraan L);
 bool isEmptyServis(ListServis L);
 
-int countMekanik(ListMekanik L);
-int countKendaraan(ListKendaraan L);
-int countServis(ListServis L);
-
+// insert functions
 void insertFirstMekanik(ListMekanik &L, adrMekanik p);
 
 void insertLastKendaraan(ListKendaraan &L, adrKendaraan p);
@@ -77,6 +75,7 @@ void insertLastKendaraan(ListKendaraan &L, adrKendaraan p);
 void insertLastServis(ListServis &L, adrServis p);
 void insertAfterServis(ListServis &L, adrServis p, adrServis prec);
 
+// delete functions
 void deleteFirstMekanik(ListMekanik &L, adrMekanik &p);
 void deleteLastMekanik(ListMekanik &L, adrMekanik &p);
 void deleteAfterMekanik(ListMekanik &L, adrMekanik &p, adrMekanik prec);
@@ -89,9 +88,6 @@ void deleteAfterServis(ListServis &L, adrServis &p, adrServis prec);
 
 void deleteServisByKendaraan(ListServis &L, string platNomor);
 // Bimbang
-/*  IS: ...
-    FS: ...
-*/
 
 adrKendaraan findKendaraanByPlatNomor(ListKendaraan L, string platNomor);
 adrMekanik findMekanikBySpesialisasi(ListMekanik L, string spesialisasi);
@@ -99,13 +95,25 @@ adrMekanik findMekanikById(ListMekanik L, string id);
 
 adrServis lastServisByKendaraan(ListServis LS, string platNomor);
 
-int hitungBanyakServisMekanik(ListServis LS, string idMekanik);
 
-int hitungBanyakServisKendaraan(ListServis LS, string platNomor);
+//counting functions
 
-int hitungBanyakServisJenis(ListServis LS, string jenisServis);
+int countMekanik(ListMekanik L);
+int countKendaraan(ListKendaraan L);
+int countServis(ListServis L);
 
+int hitungBanyakServisByMekanik(ListServis LS, string idMekanik);
 
+int hitungBanyakServisByKendaraan(ListServis LS, string platNomor);
+
+int hitungBanyakServisByJenis(ListServis LS, string jenisServis);
+
+int countServisByStatus(ListServis LS, string status);
+int countServisByBulan(ListServis LS, int bulan);
+
+// util buat tanggal servis
+string stringBulanServis(adrServis p);
+int intBulanServis(adrServis p);
 
 
 #endif // MLL_H_INCLUDED

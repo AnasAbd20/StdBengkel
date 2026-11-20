@@ -1,5 +1,5 @@
 #include "mll.h"
-
+// List.
 void createListMekanik(ListMekanik &L){
     L.first = nullptr;
 }
@@ -10,6 +10,7 @@ void createListServis(ListServis &L){
     L.first = nullptr;
     L.last = nullptr;
 }
+// Allocate
 adrMekanik allocateMekanik(Mekanik x){
     adrMekanik p = new elmMekanik;
     p->info = x;
@@ -30,6 +31,7 @@ adrServis allocateServis(Servis x, adrMekanik m, adrKendaraan k){
     p->kendaraan = k;
     return p;
 }
+// isEmpty
 bool isEmptyMekanik(ListMekanik L){
     return (L.first == nullptr);
 }
@@ -39,34 +41,8 @@ bool isEmptyKendaraan(ListKendaraan L){
 bool isEmptyServis(ListServis L){
     return (L.first == nullptr);
 }
-int countMekanik(ListMekanik L){
-    int count = 0;
-    adrMekanik p = L.first;
-    while(p != nullptr){
-        count++;
-        p = p->next;
-    }
-    return count;
-}
-int countKendaraan(ListKendaraan L){
-    int count = 0;
-    adrKendaraan p = L.first;
-    while(p != nullptr){
-        count++;
-        p = p->next;
-    }
-    return count;
-}
-int countServis(ListServis L){
-    int count = 0;
-    adrServis p = L.first;
-    while(p != nullptr){
-        count++;
-        p = p->next;
-    }
-    return count;
-}
 
+// insert functions
 void insertFirstMekanik(ListMekanik &L, adrMekanik p){
     if(isEmptyMekanik(L)){
         L.first = p;
@@ -96,8 +72,9 @@ void insertLastServis(ListServis &L, adrServis p){
     }
 }
 
+// delete functions
 
-
+// search find functions
 adrKendaraan findKendaraanByPlatNomor(ListKendaraan L, string platNomor){
     adrKendaraan p = L.first;
     bool found = false;
@@ -137,6 +114,35 @@ adrMekanik findMekanikById(ListMekanik L, string id){
     return p; // return nullptr if not found
 }
 
+// counting functions
+int countMekanik(ListMekanik L){
+    int count = 0;
+    adrMekanik p = L.first;
+    while(p != nullptr){
+        count++;
+        p = p->next;
+    }
+    return count;
+}
+int countKendaraan(ListKendaraan L){
+    int count = 0;
+    adrKendaraan p = L.first;
+    while(p != nullptr){
+        count++;
+        p = p->next;
+    }
+    return count;
+}
+int countServis(ListServis L){
+    int count = 0;
+    adrServis p = L.first;
+    while(p != nullptr){
+        count++;
+        p = p->next;
+    }
+    return count;
+}
+
 int hitungBanyakServisMekanik(ListServis LS, string idMekanik){
     int count = 0;
     adrServis p = LS.first;
@@ -147,4 +153,14 @@ int hitungBanyakServisMekanik(ListServis LS, string idMekanik){
         p = p->next;
     }
     return count;
+}
+
+// util buat tanggal servis
+string stringBulanServis(adrServis p){
+    int bulan = getBulan(p->info.tanggalServis);
+    return convertBulan(bulan);
+}
+
+int intBulanServis(adrServis p){
+    return getBulan(p->info.tanggalServis);
 }
