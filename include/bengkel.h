@@ -12,6 +12,13 @@ void createListBengkel(ListMekanik &LM, ListKendaraan &LK, ListServis &LS);
 
 void orderServis(ListServis &LS, ListKendaraan LK, ListMekanik LM, string platnomor);
 
+void completeServis();
+// Complete servis yang sedang dalam status "PROSES" menjadi "SELESAI"
+/*
+    IS: ...
+    FS: ...
+*/
+
 void dummy(ListMekanik &LM, ListKendaraan &LK);
 
 void reminderServis(ListKendaraan LK, ListServis LS);

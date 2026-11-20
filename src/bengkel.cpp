@@ -40,23 +40,37 @@ void orderServis(ListServis &LS, ListKendaraan LK, ListMekanik LM, string platno
     }
 }
 
+
+
 void dummy(ListMekanik &LM, ListKendaraan &LK){
     Mekanik m1 = {"M001", "Budi", "MESIN"};
     Mekanik m2 = {"M002", "Andi", "BODY"};
     Mekanik m3 = {"M003", "Siti", "KELISTRIKAN"};
+    Mekanik m4 = {"M004", "Rina", "MESIN"};
+    Mekanik m5 = {"M005", "Dewi", "BODY"};
     Kendaraan k1 = {"B1234XYZ", "Toyota", 2020, "John"};
     Kendaraan k2 = {"B5678ABC", "Honda", 2019, "Doe"};
     Kendaraan k3 = {"B9876DEF", "Suzuki", 2021, "Jane"};
+    Kendaraan k4 = {"B4321GHI", "Mitsubishi", 2022, "Alice"};
+    Kendaraan k5 = {"B8765JKL", "Daihatsu", 2023, "Bob"};
     adrMekanik p1 = allocateMekanik(m1);
     adrMekanik p2 = allocateMekanik(m2);
     adrMekanik p3 = allocateMekanik(m3);
+    adrMekanik p4 = allocateMekanik(m4);
+    adrMekanik p5 = allocateMekanik(m5);
     adrKendaraan q1 = allocateKendaraan(k1);
     adrKendaraan q2 = allocateKendaraan(k2);
     adrKendaraan q3 = allocateKendaraan(k3);
+    adrKendaraan q4 = allocateKendaraan(k4);
+    adrKendaraan q5 = allocateKendaraan(k5);
     insertFirstMekanik(LM, p1);
     insertFirstMekanik(LM, p2);
     insertFirstMekanik(LM, p3);
+    insertFirstMekanik(LM, p4);
+    insertFirstMekanik(LM, p5);
     insertLastKendaraan(LK, q1);
     insertLastKendaraan(LK, q2);
     insertLastKendaraan(LK, q3);
+    insertLastKendaraan(LK, q4);
+    insertLastKendaraan(LK, q5);
 }

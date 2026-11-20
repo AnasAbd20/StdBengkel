@@ -1,7 +1,7 @@
 #ifndef MLL_H_INCLUDED
 #define MLL_H_INCLUDED
 #include <iostream>
-#include <string>
+#include "util.h"
 using namespace std;
 
 struct Mekanik{
@@ -101,13 +101,9 @@ adrServis lastServisByKendaraan(ListServis LS, string platNomor);
 
 int hitungBanyakServisMekanik(ListServis LS, string idMekanik);
 
-int getTahunServis(adrServis p);
-int getBulanServis(adrServis p);
-int getHariServis(adrServis p);
+int hitungBanyakServisKendaraan(ListServis LS, string platNomor);
 
-string convertBulan(int bulan);
-
-string convertStrToUpper(string str);
+int hitungBanyakServisJenis(ListServis LS, string jenisServis);
 
 
 
