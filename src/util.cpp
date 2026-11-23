@@ -1,15 +1,16 @@
 #include "util.h"
 
+
 int getTahun(string tanggalServis){
-    return stoi(tanggalServis.substr(0, 4));
+    return tanggalServis[0] * 1000 + tanggalServis[1] * 100 + tanggalServis[2] * 10 + tanggalServis[3];
 }
 
 int getBulan(string tanggalServis){
-    return stoi(tanggalServis.substr(5, 2));
+    return tanggalServis[5] * 10 + tanggalServis[6];
 }
 
 int getHari(string tanggalServis){
-    return stoi(tanggalServis.substr(8, 2));
+    return tanggalServis[8] * 10 + tanggalServis[9];
 }
 
 string convertBulan(int bulan){

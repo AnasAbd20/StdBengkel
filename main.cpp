@@ -9,8 +9,7 @@ int main()
     ListMekanik LM;
     ListServis LS;
     createListBengkel(LM, LK, LS);
-    dummy(LM, LK);
-    orderServis(LS, LK, LM, "B1234XYZ");
+    pilihMenu();
     cout << "END" << endl;
     return 0;
 }

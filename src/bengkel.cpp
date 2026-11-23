@@ -1,5 +1,57 @@
 #include "bengkel.h"
 
+void printMenu(){
+    cout << BLUE;
+    cout << "MENU:" << endl;
+    cout << "1. ORDER SERVIS" << endl;
+    cout << "2. CHECK SERVIS" << endl;
+    cout << "3. COMPLETE SERVIS" << endl;
+    cout << "4. RIWAYAT SERVIS" << endl;
+    cout << "5. DAFTAR KENDARAAN" << endl;
+    cout << "6. EDIT DATA" << endl;
+    cout << "7. PRINT INFO" << endl;
+    cout << "8. PRINT STATISTICS" << endl;
+    cout << "0. EXIT" << endl;
+    cout << RESET;
+}
+void pilihMenu(){
+    bool exit = false;
+    int option;
+    while (!exit){
+        printMenu();
+        cout << "PILIH MENU: ";
+        cin >> option;
+        switch (option){
+            case 1:
+            cout << "ORDER SERVIS" << endl;
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 0:
+            exit = true;
+            default:
+            cout << "TIDAK ADA MENU YANG DIPILIH. SILAHKAN ULANGI!" << endl; 
+        }
+    }
+    cout << "" << endl;
+}
+
+void printSubMenu(int menu){
+    switch (menu){
+        case 6:
+        cout << "MENU: EDIT DATA" << endl;
+        cout << "EDIT KENDARAAN" << endl;
+        cout << "EDIT MEKANIK" << endl;
+        cout << "EDIT SERVIS" << endl;
+        case 7:
+        case 8:
+    }
+}
+
 void createListBengkel(ListMekanik &LM, ListKendaraan &LK, ListServis &LS){
     createListMekanik(LM);
     createListKendaraan(LK);
@@ -42,6 +94,7 @@ void orderServis(ListServis &LS, ListKendaraan LK, ListMekanik LM, string platno
 
 
 
+// Data Dummy
 void dummy(ListMekanik &LM, ListKendaraan &LK){
     Mekanik m1 = {"M001", "Budi", "MESIN"};
     Mekanik m2 = {"M002", "Andi", "BODY"};

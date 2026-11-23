@@ -16,6 +16,7 @@ struct Kendaraan{
     string pemilik;
 };
 struct Servis{
+    int workOrder; // Nomor work order (autogenerate)
     string jenis; // sama seperti spesialisasi mekanik, misal: "MESIN", "BODY", "KELISTRIKAN"
     int biayaJasa;
     int biayaSukuCadang;
@@ -37,6 +38,7 @@ typedef struct elmServis *adrServis;
 struct elmServis{
     Servis info;
     adrServis next;
+    adrServis prev;
     adrMekanik mekanik; // relasi ke mekanik yang menangani servis (bisa lebih dari 1 per servis)
     adrKendaraan kendaraan; // relasi ke kendaraan yang diservis (hanya 1 kendaraan per servis)
 };
@@ -107,6 +109,8 @@ int hitungBanyakServisByMekanik(ListServis LS, string idMekanik);
 int hitungBanyakServisByKendaraan(ListServis LS, string platNomor);
 
 int hitungBanyakServisByJenis(ListServis LS, string jenisServis);
+
+
 
 int countServisByStatus(ListServis LS, string status);
 int countServisByBulan(ListServis LS, int bulan);

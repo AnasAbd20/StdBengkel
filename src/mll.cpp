@@ -73,6 +73,108 @@ void insertLastServis(ListServis &L, adrServis p){
 }
 
 // delete functions
+void deleteFirstMekanik(ListMekanik &L, adrMekanik &p){
+    if (isEmptyMekanik(L)){
+        p = nullptr;
+    } else {
+        p = L.first;
+        L.first = L.first->next;
+        p->next = nullptr;
+    }
+}
+void deleteLastMekanik(ListMekanik &L, adrMekanik &p){
+    if (isEmptyMekanik(L)){
+        p = nullptr;
+    } else if (L.first->next == nullptr){
+        p = L.first;
+        L.first = nullptr;
+    } else {
+        adrMekanik q = L.first;
+        while(q->next->next != nullptr){
+            q = q->next;
+        }
+        p = q->next;
+        q->next = nullptr;
+    }
+}
+void deleteAfterMekanik(ListMekanik &L, adrMekanik &p, adrMekanik prec){
+    if (prec != nullptr && prec->next != nullptr){
+        p = prec->next;
+        prec->next = p->next;
+        p->next = nullptr;
+    } else {
+        p = nullptr;
+    }
+}
+void deleteFirstKendaraan(ListKendaraan &L, adrKendaraan &p){
+    if (isEmptyKendaraan(L)){
+        p = nullptr;
+    } else {
+        p = L.first;
+        L.first = L.first->next;
+        p->next = nullptr;
+    }
+}
+void deleteLastKendaraan(ListKendaraan &L, adrKendaraan &p){
+    if (isEmptyKendaraan(L)){
+        p = nullptr;
+    } else if (L.first->next == nullptr){
+        p = L.first;
+        L.first = nullptr;
+    } else {
+        adrKendaraan q = L.first;
+        while(q->next->next != nullptr){
+            q = q->next;
+        }
+        p = q->next;
+        q->next = nullptr;
+    }
+}
+void deleteAfterKendaraan(ListKendaraan &L, adrKendaraan &p, adrKendaraan prec){
+    if (prec != nullptr && prec->next != nullptr){
+        p = prec->next;
+        prec->next = p->next;
+        p->next = nullptr;
+    } else {
+        p = nullptr;
+    }
+}
+void deleteFirstServis(ListServis &L, adrServis &p){
+    if(isEmptyServis(L)){
+        p = nullptr;
+    }else{
+        p = L.first;
+        L.first = L.first->next;
+        L.first->prev = nullptr;
+        p->next = nullptr;
+    }
+}
+void deleteLastServis(ListServis &L, adrServis &p){
+    if(isEmptyServis(L)){
+        p = nullptr;
+    }else{
+        p = L.last;
+        L.last = L.last->prev;
+        L.last->next = nullptr;
+        p->prev = nullptr;
+    }
+}
+void deleteAfterServis(ListServis &L, adrServis &p, adrServis prec){
+    if(prec != nullptr && prec->next != nullptr){
+        p = prec->next;
+        if (p->next = nullptr){
+            L.last = prec;
+            prec->next = nullptr;
+        }else{
+            prec->next = p->next;
+            p->next->prev = prec;
+        }
+        p->next = nullptr;
+        p->prev = nullptr;
+    } else {
+        p = nullptr;
+    }
+}
 
 // search find functions
 adrKendaraan findKendaraanByPlatNomor(ListKendaraan L, string platNomor){
@@ -115,6 +217,7 @@ adrMekanik findMekanikById(ListMekanik L, string id){
 }
 
 // counting functions
+
 int countMekanik(ListMekanik L){
     int count = 0;
     adrMekanik p = L.first;
@@ -143,11 +246,35 @@ int countServis(ListServis L){
     return count;
 }
 
-int hitungBanyakServisMekanik(ListServis LS, string idMekanik){
+int hitungBanyakServisByMekanik(ListServis LS, string idMekanik){
     int count = 0;
     adrServis p = LS.first;
     while(p != nullptr){
         if(p->mekanik->info.id == idMekanik){
+            count++;
+        }
+        p = p->next;
+    }
+    return count;
+}
+
+int hitungBanyakServisByKendaraan(ListServis LS, string platNomor){
+    int count = 0;
+    adrServis p = LS.first;
+    while (p != nullptr){
+        if(p->kendaraan->info.platNomor == platNomor){
+            count++;
+        }
+        p = p->next;
+    }
+    return count;
+}
+
+int hitungBanyakServisByJenis(ListServis LS, string jenisServis){
+    int count = 0;
+    adrServis p = LS.first;
+    while (p != nullptr){
+        if(p->info.jenis == jenisServis){
             count++;
         }
         p = p->next;
