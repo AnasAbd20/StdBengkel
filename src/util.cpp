@@ -15,7 +15,7 @@ int getHari(string tanggalServis){
 
 string convertBulan(int bulan){
     switch(bulan){
-        case 1: return "Januari";
+        case 1: return "JANUARI";
         case 2: return "Februari";
         case 3: return "Maret";
         case 4: return "April";

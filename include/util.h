@@ -5,11 +5,20 @@
 #include <string>
 using namespace std;
 
+// colors
+const string BLUE   = "\033[34m";
+const string RED    = "\033[31m";
+const string GREEN  = "\033[32m";
+const string RESET  = "\033[0m";
 
 // YYYY-MM-DD
 int getTahun(string tanggalServis);
 int getBulan(string tanggalServis);
 int getHari(string tanggalServis);
+
+
+
+
 
 string convertBulan(int bulan);
 
