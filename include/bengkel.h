@@ -6,9 +6,9 @@
 using namespace std;
 
 // Menus
-void printMenu();
+void printMenu(int bentuk);
 // Print Seluruh Menu
-void pilihMenu();
+void pilihMenu(int bentuk);
 // Pilih menu dengan menginput angka/nomor menu (option)
 void printSubMenu(int menu);
 // Print SubMenu berdasarkan menu yang dipilih

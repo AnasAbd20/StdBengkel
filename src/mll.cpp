@@ -72,6 +72,23 @@ void insertLastServis(ListServis &L, adrServis p){
     }
 }
 
+//Deleting
+void deleteMekanik(ListMekanik &L, adrMekanik &p, string idKey){
+    adrMekanik  prec;
+    if (!isEmptyMekanik(L)){
+        p = findMekanikById(L,idKey);
+        if (p == L.first){
+            deleteFirstMekanik(L,p);
+        }else{
+            prec = L.first;
+            while (prec->next != p){
+                prec = prec->next;
+            }
+            deleteAfterMekanik(L,p,prec);
+        }
+    }
+}
+
 // delete functions
 void deleteFirstMekanik(ListMekanik &L, adrMekanik &p){
     if (isEmptyMekanik(L)){
