@@ -78,13 +78,13 @@ void orderServis(ListServis &LS, ListKendaraan LK, ListMekanik LM, string platno
     string jenis = dataServis.jenis;
     adrKendaraan k = findKendaraanByPlatNomor(LK, platnomor);
     adrMekanik m = findMekanikBySpesialisasi(LM, dataServis.jenis);
-    if (k == nullptr && m == nullptr) {
+    if (k == nullptr && m == nullptr){
         cout << "Kendaraan dan mekanik dengan spesialisasi tersebut tidak ditemukan." << endl;
-    }else if (k == nullptr) {
+    }else if (k == nullptr){
         cout << "Kendaraan dengan plat nomor tersebut tidak ditemukan." << endl;
-    }else if (m == nullptr) {
+    }else if (m == nullptr){
         cout << "Mekanik dengan spesialisasi tersebut tidak ditemukan." << endl;
-    } else {
+    } else{
         p = allocateServis(dataServis, m, k);
         insertLastServis(LS, p);
         cout << "Servis berhasil ditambahkan." << endl;
@@ -95,16 +95,16 @@ void orderServis(ListServis &LS, ListKendaraan LK, ListMekanik LM, string platno
 
 // Data Dummy
 void dummy(ListMekanik &LM, ListKendaraan &LK){
-    Mekanik m1 = {"M001", "Budi", "MESIN"};
-    Mekanik m2 = {"M002", "Andi", "BODY"};
-    Mekanik m3 = {"M003", "Siti", "KELISTRIKAN"};
-    Mekanik m4 = {"M004", "Rina", "MESIN"};
-    Mekanik m5 = {"M005", "Dewi", "BODY"};
-    Kendaraan k1 = {"B1234XYZ", "Toyota", 2020, "John"};
-    Kendaraan k2 = {"B5678ABC", "Honda", 2019, "Doe"};
-    Kendaraan k3 = {"B9876DEF", "Suzuki", 2021, "Jane"};
-    Kendaraan k4 = {"B4321GHI", "Mitsubishi", 2022, "Alice"};
-    Kendaraan k5 = {"B8765JKL", "Daihatsu", 2023, "Bob"};
+    Mekanik m1 ={"M001", "Budi", "MESIN"};
+    Mekanik m2 ={"M002", "Andi", "BODY"};
+    Mekanik m3 ={"M003", "Siti", "KELISTRIKAN"};
+    Mekanik m4 ={"M004", "Rina", "MESIN"};
+    Mekanik m5 ={"M005", "Dewi", "BODY"};
+    Kendaraan k1 ={"B1234XYZ", "Toyota", 2020, "John"};
+    Kendaraan k2 ={"B5678ABC", "Honda", 2019, "Doe"};
+    Kendaraan k3 ={"B9876DEF", "Suzuki", 2021, "Jane"};
+    Kendaraan k4 ={"B4321GHI", "Mitsubishi", 2022, "Alice"};
+    Kendaraan k5 ={"B8765JKL", "Daihatsu", 2023, "Bob"};
     adrMekanik p1 = allocateMekanik(m1);
     adrMekanik p2 = allocateMekanik(m2);
     adrMekanik p3 = allocateMekanik(m3);
