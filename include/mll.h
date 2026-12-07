@@ -16,7 +16,7 @@ struct Kendaraan{
     string pemilik;
 };
 struct Servis{
-    int workOrder; // Nomor work order (autogenerate)
+    int idWorkOrder; // Nomor work order (autogenerate)
     string jenis; // sama seperti spesialisasi mekanik, misal: "MESIN", "BODY", "KELISTRIKAN"
     int biayaJasa;
     int biayaSukuCadang;

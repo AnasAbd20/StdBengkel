@@ -9,6 +9,7 @@ int main()
     ListMekanik LM;
     ListServis LS;
     createListBengkel(LM, LK, LS);
+    
     pilihMenu();
     cout << "END" << endl;
     return 0;

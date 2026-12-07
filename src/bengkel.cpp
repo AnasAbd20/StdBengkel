@@ -22,8 +22,8 @@ void pilihMenu(){
         cout << "PILIH MENU: ";
         cin >> option;
         switch (option){
-            case 1:
-            cout << "ORDER SERVIS" << endl;
+            case 0: exit = true;
+            case 1: cout << "ORDER SERVIS" << endl;
             case 2:
             case 3:
             case 4:
@@ -31,10 +31,7 @@ void pilihMenu(){
             case 6:
             case 7:
             case 8:
-            case 0:
-            exit = true;
-            default:
-            cout << "TIDAK ADA MENU YANG DIPILIH. SILAHKAN ULANGI!" << endl; 
+            default: cout << "TIDAK ADA MENU YANG DIPILIH. SILAHKAN ULANGI!" << endl; 
         }
     }
     cout << "" << endl;
@@ -48,7 +45,9 @@ void printSubMenu(int menu){
         cout << "EDIT MEKANIK" << endl;
         cout << "EDIT SERVIS" << endl;
         case 7:
+        cout << endl;
         case 8:
+        cout << endl;
     }
 }
 
