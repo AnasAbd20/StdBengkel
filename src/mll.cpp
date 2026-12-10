@@ -171,10 +171,11 @@ void deleteFirstServis(ListServis &L, adrServis &p){
         p->next = nullptr;
     }
 }
+
 void deleteLastServis(ListServis &L, adrServis &p){
     if(isEmptyServis(L)){
         p = nullptr;
-    if (L.first == L.last){
+    }else if (L.first == L.last){
         L.first = nullptr;
         L.last = nullptr;
     }else{
@@ -241,6 +242,20 @@ adrMekanik findMekanikById(ListMekanik L, string id){
     return p; // return nullptr if not found
 }
 
+adrServis findServisByIdWO(ListServis L, int key){
+    adrServis p = L.first;
+    bool found = false;
+    while (p != nullptr && !found){
+        if (p->info.idWorkOrder == key){
+            found == true;
+        }else{
+            p = p->next;
+        }
+    }
+    return p;
+}
+
+
 // counting functions
 
 int countMekanik(ListMekanik L){
@@ -305,6 +320,11 @@ int hitungBanyakServisByJenis(ListServis LS, string jenisServis){
         p = p->next;
     }
     return count;
+}
+
+// util hitung total
+int hitungTotalBiaya(adrServis p){
+    return p->info.biayaJasa + p->info.biayaSukuCadang;
 }
 
 // util buat tanggal servis

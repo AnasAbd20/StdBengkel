@@ -94,7 +94,7 @@ void deleteServisByKendaraan(ListServis &L, string platNomor);
 adrKendaraan findKendaraanByPlatNomor(ListKendaraan L, string platNomor);
 adrMekanik findMekanikBySpesialisasi(ListMekanik L, string spesialisasi);
 adrMekanik findMekanikById(ListMekanik L, string id);
-
+adrServis findServisByIdWO(ListServis L, int key);
 adrServis lastServisByKendaraan(ListServis LS, string platNomor);
 
 
@@ -114,6 +114,8 @@ int hitungBanyakServisByJenis(ListServis LS, string jenisServis);
 
 int countServisByStatus(ListServis LS, string status);
 int countServisByBulan(ListServis LS, int bulan);
+
+int hitungTotalBiaya(adrServis p);
 
 // util buat tanggal servis
 string stringBulanServis(adrServis p);
