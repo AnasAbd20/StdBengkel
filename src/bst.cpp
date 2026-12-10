@@ -119,11 +119,32 @@ void postOrderWorkOrder(adrWorkOrder node){
     }
 }
 
-findMinWorkOrder() {
+//========================= Func bantu ========================
+
+adrWorkOrder findMinWorkOrder(adrWorkOrder node) {
+    while (node != nullptr && node->left != nullptr) {
+        node = node->left;
+    }
+    return node;
 }
-findMaxWorkOrder() {
+adrWorkOrder findMaxWorkOrder(adrWorkOrder node) {
+    while (node != nullptr && node->right != nullptr) {
+        node = node->right;
+    }
+    return node;
 }
-heightBST() {
+int heightBST(adrWorkOrder node){
+    if (node == nullptr) {
+        return -1;
+    }
+
+    int tinggiKiri = heightBST(node->left);
+    int tinggiKanan = heightBST(node->right);
+    return 1 + (tinggiKiri > tinggiKanan ? tinggiKiri : tinggiKanan);
 }
-countBST() {
+int countBST(adrWorkOrder node){
+    if (node == nullptr) {
+        return 0;
+    }
+    return 1 + countBST(node->left) + countBST(node->right);
 }
