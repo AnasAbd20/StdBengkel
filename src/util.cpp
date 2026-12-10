@@ -2,15 +2,16 @@
 
 
 int getTahun(string tanggalServis){
-    return tanggalServis[0] * 1000 + tanggalServis[1] * 100 + tanggalServis[2] * 10 + tanggalServis[3];
+     
+    return (tanggalServis[0]-'0') * 1000 + (tanggalServis[1]-'0') * 100 + (tanggalServis[2]-'0') * 10 + (tanggalServis[3]-'0');
 }
 
 int getBulan(string tanggalServis){
-    return tanggalServis[5] * 10 + tanggalServis[6];
+    return (tanggalServis[5]-'0') * 10 + (tanggalServis[6]-'0');
 }
 
 int getHari(string tanggalServis){
-    return tanggalServis[8] * 10 + tanggalServis[9];
+    return (tanggalServis[8]-'0') * 10 + (tanggalServis[9]-'0');
 }
 
 

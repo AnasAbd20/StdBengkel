@@ -27,6 +27,7 @@ adrServis allocateServis(Servis x, adrMekanik m, adrKendaraan k){
     adrServis p = new elmServis;
     p->info = x;
     p->next = nullptr;
+    p->prev = nullptr;
     p->mekanik = m;
     p->kendaraan = k;
     return p;
@@ -68,6 +69,7 @@ void insertLastServis(ListServis &L, adrServis p){
         L.last = p;
     } else {
         L.last->next = p;
+        p->prev = L.last;
         L.last = p;
     }
 }
@@ -159,6 +161,9 @@ void deleteAfterKendaraan(ListKendaraan &L, adrKendaraan &p, adrKendaraan prec){
 void deleteFirstServis(ListServis &L, adrServis &p){
     if(isEmptyServis(L)){
         p = nullptr;
+    if (L.first == L.last){
+        L.first = nullptr;
+        L.last = nullptr;
     }else{
         p = L.first;
         L.first = L.first->next;
@@ -169,6 +174,9 @@ void deleteFirstServis(ListServis &L, adrServis &p){
 void deleteLastServis(ListServis &L, adrServis &p){
     if(isEmptyServis(L)){
         p = nullptr;
+    if (L.first == L.last){
+        L.first = nullptr;
+        L.last = nullptr;
     }else{
         p = L.last;
         L.last = L.last->prev;
@@ -179,7 +187,7 @@ void deleteLastServis(ListServis &L, adrServis &p){
 void deleteAfterServis(ListServis &L, adrServis &p, adrServis prec){
     if(prec != nullptr && prec->next != nullptr){
         p = prec->next;
-        if (p->next = nullptr){
+        if (p->next == nullptr){
             L.last = prec;
             prec->next = nullptr;
         }else{
