@@ -1,20 +1,101 @@
 #include "bst.h"
 #include <iostream>
-
 using namespace std;
+
+adrWorkOrder allocateWorkOrder(int workOrderNumber, ServiceAddress service){
+    if (service == nullptr) {
+        return nullptr;
+    }
+    adrworkOrder node = new elmWorkOrder;
+    node->workOrderNumber = workOrderNumber;
+    node->service = service;
+    node->left = nullptr;
+    node->right = nullptr;
+    return node;
+}
+
+//========================= Node Work Order ========================
+
+bool insertNodeWorkOrder(adrWorkOrder &root, int workOrderNumber, ServiceAddress service){
+    if (root == nullptr) {
+        root = allocateWorkOrder(workOrderNumber, service);
+        return true;
+    } else if (workOrderNumber < root->workOrderNumber) {
+        return insertNodeWorkOrder(root->left, workOrderNumber, service);
+    } else if (workOrderNumber > root->workOrderNumber) {
+        return insertNodeWorkOrder(root->right, workOrderNumber, service);
+    }
+    return false;
+}
+
+adrWorkOrder findNodeWorkOrder(int workOrderNumber, adrWorkOrder root){
+    if (root == nullptr){
+        return nullptr;
+    }
+    if (workOrderNumber < root->workOrderNumber){
+        return findNodeWorkOrder(workOrderNumber, root->left);
+    } else if (workOrderNumber > root->workOrderNumber){
+        return findNodeWorkOrder(workOrderNumber, root->right);
+    }
+    return root;
+}
+
+adrWorkOrder deleteNodeWorkOrder(adrWorkOrder root, int workOrderNumber){
+    if (root == nullptr){
+        return nullptr;
+    }
+    if (workOrderNumber < root->workOrderNumber){
+        root->left = deleteNodeWorkOrder(root->left, workOrderNumber);
+        return root;
+    }
+    if (workOrderNumber > root->workOrderNumber){
+        root->right = deleteNodeWorkOrder(root->right, workOrderNumber);
+        return root;
+    }
+    if (root->left == nullptr){
+        adrWorkOrder child = root->right;
+        delete root;
+        return child;
+    }
+    if (root->right == nullptr) {
+        adrWorkOrder child = root->left;
+        delete root;
+        return child;
+    }
+
+
+    // Ambil nomor dan alamat servis dari WO terkecil di subtree kanan
+    adrWorkOrder successor = findMinWorkOrder(root->right);
+    root->workOrderNumber = successor->workOrderNumber;
+    root->service = successor->service;
+    root->right = deleteNodeWorkOrder(root->right, successor->workOrderNumber);
+    return root;
+}
+
+//========================= BSTWorkOrder ========================
 
 void createBST(BSTWorkOrder &tree){
     tree.root = nullptr;
 }
 
-void insertWorkOrder(){
+bool insertWorkOrder(BSTWorkOrder &tree, int workOrderNumber, ServiceAddress service) {
+    return insertNodeWorkOrder(tree.root, workOrderNumber, service);
 }
 
-void searchWorkOrder(){
+adrWorkOrder searchWorkOrder(BSTWorkOrder tree, int workOrderNumber) {
+    return findNodeWorkOrder(workOrderNumber, tree.root);
 }
 
-void deleteWorkOrder(){
+bool deleteWorkOrder(BSTWorkOrder &tree, int workOrderNumber) {
+    if (searchWorkOrder(tree, workOrderNumber) == nullptr) {
+        return false;
+    }
+
+    tree.root = deleteNodeWorkOrder(tree.root, workOrderNumber);
+    return true;
 }
+
+//========================= Traversal ========================
 
 void inOrderWorkOrder(adrWorkOrder node){
     if(node != nullptr){
@@ -23,7 +104,6 @@ void inOrderWorkOrder(adrWorkOrder node){
         inOrderWorkOrder(node->right);
     }
 }
-
 void preOrderWorkOrder(adrWorkOrder node){
     if(node != nullptr){
         cout << node->workOrderNumber << ' ';
@@ -31,7 +111,6 @@ void preOrderWorkOrder(adrWorkOrder node){
         preOrderWorkOrder(node->right);
     }
 }
-
 void postOrderWorkOrder(adrWorkOrder node){
     if(node != nullptr){
         postOrderWorkOrder(node->left);
@@ -40,31 +119,11 @@ void postOrderWorkOrder(adrWorkOrder node){
     }
 }
 
-
-adrWorkOrder findMinWorkOrder() {
+findMinWorkOrder() {
 }
-adrWorkOrder findMaxWorkOrder() {
+findMaxWorkOrder() {
 }
-int heightBST(adrWorkOrder node) {
-    if (node == nullptr){
-        return -1;
-    }
-    return 1 + max(heightBST(node->right),heightBST(node->left));
+heightBST() {
 }
-int countNodesBST(adrWorkOrder node) {
-    if (node == nullptr){
-        return 0;
-    }
-    return 1 + countNodesBST(node->left) + countNodesBST(node->right);
-}
-
-int countLeafBST(adrWorkOrder node){
-    if (node == nullptr){
-        return 0;
-    }
-    if (node->right == nullptr && node->left == nullptr){
-        return 1;
-    }else{
-        return countLeafBST(node->right) + countLeafBST(node->left);
-    }
+countBST() {
 }
