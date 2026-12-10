@@ -13,20 +13,21 @@ int getHari(string tanggalServis){
     return tanggalServis[8] * 10 + tanggalServis[9];
 }
 
+
 string convertBulan(int bulan){
     switch(bulan){
         case 1: return "JANUARI";
-        case 2: return "Februari";
-        case 3: return "Maret";
-        case 4: return "April";
-        case 5: return "Mei";
-        case 6: return "Juni";
-        case 7: return "Juli";
-        case 8: return "Agustus";
-        case 9: return "September";
-        case 10: return "Oktober";
-        case 11: return "November";
-        case 12: return "Desember";
+        case 2: return "FEBRUARI";
+        case 3: return "MARET";
+        case 4: return "APRIL";
+        case 5: return "MEI";
+        case 6: return "JUNI";
+        case 7: return "JULI";
+        case 8: return "AGUSTUS";
+        case 9: return "SEPTEMBER";
+        case 10: return "OKTOBER";
+        case 11: return "NOVEMBER";
+        case 12: return "DESEMBER";
         default: return "-"; // return "-" if the month is invalid
     }
 }

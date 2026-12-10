@@ -6,7 +6,7 @@ adrWorkOrder allocateWorkOrder(int workOrderNumber, ServiceAddress service){
     if (service == nullptr) {
         return nullptr;
     }
-    adrworkOrder node = new elmWorkOrder;
+    adrWorkOrder node = new elmWorkOrder;
     node->workOrderNumber = workOrderNumber;
     node->service = service;
     node->left = nullptr;
