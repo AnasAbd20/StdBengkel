@@ -513,15 +513,17 @@ void checkServis(BSTWorkOrder treeWO, ListServis LS){
 
 void completeServis(ListServis &LS, BSTWorkOrder treeWO){
     cout << "\n--- COMPLETE SERVIS ---" << endl;
+    // cek list kosong
     if (isEmptyServis(LS)){
         cout << "BELUM ADA DATA SERVIS." << endl;
-        return;
+        return; // kembali jika kosong
     }
 
     adrServis p = LS.first;
     int jumlahProses = 0;
     BarisTabel baris[BARIS_MAKS];
     while (p != nullptr && jumlahProses < BARIS_MAKS){
+        // cek jika status = "PROSES"
         if (p->info.status == "PROSES"){
             baris[jumlahProses].sel[0] = to_string(jumlahProses + 1);
             baris[jumlahProses].sel[1] = to_string(p->info.idWorkOrder);
@@ -534,30 +536,31 @@ void completeServis(ListServis &LS, BSTWorkOrder treeWO){
         }
         p = p->next;
     }
-
+    //  cek jika semua proses sudah = "SELESAI"
     if (jumlahProses == 0){
         cout << "SEMUA SERVIS SUDAH BERSTATUS SELESAI." << endl;
         return;
     }
-
+    // insialisasi baris kolom header
     string header[7] = {"NO", "WO", "PLAT", "JENIS", "MEKANIK", "TOTAL BIAYA", "STATUS"};
-    bool rataKanan[7] = {true, true, false, false, false, true, false};
+    bool rataKanan[7] = {true, true, false, false, false, true, false}; // ratakanan
     cetakTabel(header, baris, jumlahProses, 7, rataKanan);
 
     int idWO;
-    cout << "MASUKKAN ID WORK ORDER YANG SELESAI: ";
+    cout << "MASUKKAN ID WORK ORDER YANG SELESAI: "; // input id Work Order
+    // cek valid
     if (!readNumber(idWO)){
         return;
     }
-
+    // search id work ordernya
     adrWorkOrder node = searchWorkOrder(treeWO, idWO);
-    if (node == nullptr || node->service == nullptr){
+    if (node == nullptr || node->service == nullptr){ 
         cout << RED << "WORK ORDER #" << idWO << " TIDAK DITEMUKAN." << RESET << endl;
     } else if (node->service->info.status == "SELESAI"){
         cout << "WORK ORDER #" << idWO << " SUDAH BERSTATUS SELESAI SEBELUMNYA." << endl;
     } else {
         long long total = hitungTotalBiaya(node->service);
-        node->service->info.status = "SELESAI";
+        node->service->info.status = "SELESAI"; // Ubah jadi status = "SELESAI"
         cout << GREEN << "WORK ORDER #" << idWO << " BERHASIL DISELESAIKAN!" << RESET << endl;
         cout << "TOTAL TAGIHAN (JASA + SUKU CADANG): " << rupiah(total) << endl;
     }

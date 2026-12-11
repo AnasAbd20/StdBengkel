@@ -32,8 +32,7 @@ struct BarisTabel {
 
 void cetakGarisTabel(const int lebar[], int jumlah);
 void cetakBarisTabel(const string isi[], const int lebar[], const bool rataKanan[], int jumlah);
-void cetakTabel(const string header[], const BarisTabel baris[], int jumlahBaris,
-                int jumlahKolom, const bool rataKanan[]);
+void cetakTabel(const string header[], const BarisTabel baris[], int jumlahBaris, int jumlahKolom, const bool rataKanan[]);
 void cetakDetailTabel(const string label[], const string nilai[], int jumlah);
 
 #endif // UTIL_H_INCLUDED

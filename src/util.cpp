@@ -116,8 +116,7 @@ void cetakBarisTabel(const string isi[], const int lebar[], const bool rataKanan
     cout << endl;
 }
 
-void cetakTabel(const string header[], const BarisTabel baris[], int jumlahBaris,
-                int jumlahKolom, const bool rataKanan[]){
+void cetakTabel(const string header[], const BarisTabel baris[], int jumlahBaris, int jumlahKolom, const bool rataKanan[]){
     if (jumlahKolom <= 0 || jumlahKolom > KOLOM_MAKS){
         return;
     }

@@ -7,6 +7,13 @@
 #include "util.h"
 using namespace std;
 
+string formatAngka(long long nilai);
+string rupiah(long long nilai);
+bool parseNumber(string &input, int &number);
+bool readNumber(int &number);
+bool readDate(string &date);
+bool isValidServiceType(string &type);
+
 // Inisialisasi & Dummy Data
 void createListBengkel(ListMekanik &LM, ListKendaraan &LK, ListServis &LS, BSTWorkOrder &treeWO);
 /* IS: LM, LK, LS, dan treeWO sembarang
@@ -58,4 +65,5 @@ adrServis lastServisByKendaraan(ListServis LS, string platNomor);
 int countServisByStatus(ListServis LS, string status);
 
 int countServisByBulan(ListServis LS, int bulan);
+
 #endif // BENGKEL_H_INCLUDED
