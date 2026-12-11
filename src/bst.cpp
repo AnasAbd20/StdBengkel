@@ -14,6 +14,10 @@ adrWorkOrder allocateWorkOrder(int workOrderNumber, ServiceAddress service){
     return node;
 }
 
+void deallocateWorkOrder(adrWorkOrder node){
+    delete node;
+}
+
 //========================= Node Work Order ========================
 
 bool insertNodeWorkOrder(adrWorkOrder &root, int workOrderNumber, ServiceAddress service){
@@ -52,14 +56,15 @@ adrWorkOrder deleteNodeWorkOrder(adrWorkOrder root, int workOrderNumber){
         root->right = deleteNodeWorkOrder(root->right, workOrderNumber);
         return root;
     }
-    if (root->left == nullptr){
+    if (root->left == nullptr) {
         adrWorkOrder child = root->right;
-        delete root;
+        deallocateWorkOrder(root);
         return child;
     }
+
     if (root->right == nullptr) {
         adrWorkOrder child = root->left;
-        delete root;
+        deallocateWorkOrder(root);
         return child;
     }
 
