@@ -117,22 +117,7 @@ Servis inputServis(int idWO){
 // menu funcs
 
 void orderServis(ListServis &LS, ListKendaraan LK, ListMekanik LM, string platnomor){
-    Servis dataServis = inputServis();
-    adrServis p;
-    string jenis = dataServis.jenis;
-    adrKendaraan k = findKendaraanByPlatNomor(LK, platnomor);
-    adrMekanik m = findMekanikBySpesialisasi(LM, dataServis.jenis);
-    if (k == nullptr && m == nullptr){
-        cout << "KENDARAAN DAN MEKANIK DENGAN SPESIALISASI TERSEBUT TIDAK DITEMUKAN." << endl;
-    }else if (k == nullptr){
-        cout << "Kendaraan dengan plat nomor tersebut tidak ditemukan." << endl;
-    }else if (m == nullptr){
-        cout << "Mekanik dengan spesialisasi tersebut tidak ditemukan." << endl;
-    } else{
-        p = allocateServis(dataServis, m, k);
-        insertLastServis(LS, p);
-        cout << "Servis berhasil ditambahkan." << endl;
-    }
+
 }
 
 void checkServis(ListServis LS){

@@ -2,7 +2,7 @@
 #include <iostream>
 using namespace std;
 
-adrWorkOrder allocateWorkOrder(int workOrderNumber, ServiceAddress service){
+adrWorkOrder allocateWorkOrder(int workOrderNumber, adrServis service){
     if (service == nullptr) {
         return nullptr;
     }
@@ -16,7 +16,7 @@ adrWorkOrder allocateWorkOrder(int workOrderNumber, ServiceAddress service){
 
 //========================= Node Work Order ========================
 
-bool insertNodeWorkOrder(adrWorkOrder &root, int workOrderNumber, ServiceAddress service){
+bool insertNodeWorkOrder(adrWorkOrder &root, int workOrderNumber, adrServis service){
     if (root == nullptr) {
         root = allocateWorkOrder(workOrderNumber, service);
         return true;
@@ -142,9 +142,14 @@ int heightBST(adrWorkOrder node){
     int tinggiKanan = heightBST(node->right);
     return 1 + (tinggiKiri > tinggiKanan ? tinggiKiri : tinggiKanan);
 }
-int countBST(adrWorkOrder node){
+int countNodeBST(adrWorkOrder node){
     if (node == nullptr) {
         return 0;
     }
-    return 1 + countBST(node->left) + countBST(node->right);
+    return 1 + countNodeBST(node->left) + countNodeBST(node->right);
 }
+
+int countLeafBST(adrWorkOrder node){
+    
+}
+
