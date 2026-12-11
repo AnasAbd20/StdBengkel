@@ -19,12 +19,28 @@ StdBengkel adalah aplikasi **konsol C++** untuk mengelola kendaraan, mekanik, da
 - Menampilkan laporan dengan tabel konsol dan nominal rupiah.
 
 ### Fungsionalitas Umum MLL
-- [x]  Tambah 
-### Fungsionalitas Umum BST
+- [x] Menambah elemen Mekanik (Parent), Kendaraan (Child), dan Servis (Relasi).
+- [x] Menghapus elemen Mekanik (Parent) beserta Servisnya (Relasi), Menghapus elemen Kendaraan (Child) beserta Servisnya (Relasi), dan menghapus Servis (Relasi) tertentu.
+- [x] Mencari elemen Mekanik (Parent), elemen Kendaraan (Child), serta mengecek apakah dua elemen saling berelasi.
+- [x] Menampilkan seluruh Mekanik (Parent), Kendaraan (Child), beserta Servisnya (Relasi).
+- [x] Menghitung jumlah Kendaraan (Child) dari Mekanik (Parent) tertentu dan jumlah Mekanik (Parent) dari Kendaraan (Child) tertentu.
 
+### Fungsionalitas Umum BST
+- [x] Insert node berdasarkan key yang ditentukan pada tiap topik.
+- [x] Mencari node berdasarkan key.
+- [x] Menghapus node (kasus daun, satu anak, dan dua anak).
+- [x] Traversal in-order, pre-order, dan post-order.
+- [x] Menampilkan nilai minimum, maksimum tinggi pohon, dan jumlah node.
 ### Fungsionalitas Khusus (Wajib)
+- [x] Membuat work order dengan memilih mekanik sesuai spesialisasi yang bebannya paling sedikit.
+- [x] Menyelesaikan servis: menghitung total biaya dan mengubah status work order.
+- [x] Menampilkan riwayat servis suatu kendaraan beserta mekanik yang menanganinya.
+- [x] Menampilkan mekanik dengan pendapatan jasa tertinggi dan jenis pekerjaan yang paling sering dikerjakan.
 
 ### Fungsionalitas Saran (Opsional)
+- [x] Pengingat servis berkala berdasarkan tanggal servis terakhir.
+- [] Garansi servis 7 hari untuk pekerjaan yang sama.
+- [x] Rekap pendapatan bengkel per bulan.
 
 ## Struktur proyek
 
