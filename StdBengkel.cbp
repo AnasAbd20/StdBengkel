@@ -39,6 +39,7 @@
 		<Unit filename="src/bengkel.cpp" />
 		<Unit filename="src/bst.cpp" />
 		<Unit filename="src/mll.cpp" />
+		<Unit filename="src/util.cpp" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
 		</Extensions>
