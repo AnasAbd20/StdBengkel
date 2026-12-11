@@ -18,6 +18,14 @@ StdBengkel adalah aplikasi **konsol C++** untuk mengelola kendaraan, mekanik, da
 - Melihat riwayat servis, daftar master, statistik, pengingat servis berkala, serta traversal dan informasi BST.
 - Menampilkan laporan dengan tabel konsol dan nominal rupiah.
 
+### Fungsionalitas Umum MLL
+- [x]  Tambah 
+### Fungsionalitas Umum BST
+
+### Fungsionalitas Khusus (Wajib)
+
+### Fungsionalitas Saran (Opsional)
+
 ## Struktur proyek
 
 | Komponen            | Berkas                                                                  | Tanggung jawab                               |
