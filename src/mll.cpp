@@ -162,6 +162,7 @@ void deleteFirstServis(ListServis &L, adrServis &p){
     if(isEmptyServis(L)){
         p = nullptr;
     }else if (L.first == L.last){
+        p = L.first;
         L.first = nullptr;
         L.last = nullptr;
     }else{
@@ -176,6 +177,7 @@ void deleteLastServis(ListServis &L, adrServis &p){
     if(isEmptyServis(L)){
         p = nullptr;
     }else if (L.first == L.last){
+        p = L.first;
         L.first = nullptr;
         L.last = nullptr;
     }else{
@@ -343,8 +345,8 @@ int hitungBanyakServisByJenis(ListServis LS, string jenisServis){
 }
 
 // util hitung total
-int hitungTotalBiaya(adrServis p){
-    return p->info.biayaJasa + p->info.biayaSukuCadang;
+long long hitungTotalBiaya(adrServis p){
+    return (long long) p->info.biayaJasa + p->info.biayaSukuCadang;
 }
 
 // util buat tanggal servis

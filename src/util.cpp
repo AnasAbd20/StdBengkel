@@ -58,7 +58,9 @@ string convertBulan(int bulan){
 
 string convertStrToUpper(string str){
     for(size_t i = 0; i < str.length(); i++){
-        str[i] = toupper(str[i]);
+        if (str[i] >= 'a' && str[i] <= 'z'){
+            str[i] = str[i] - 'a' + 'A';
+        }
     }
     return str;
 }
@@ -83,4 +85,97 @@ bool isValidTanggal(string tanggalServis){
     int bulan = getBulan(tanggalServis);
     int hari  = getHari(tanggalServis);
     return tahun >= 1900 && hari >= 1 && hari <= daysInMonth(tahun, bulan);
+}
+
+// ================= TABEL SEDERHANA (ARRAY STATIS) =================
+
+void cetakGarisTabel(const int lebar[], int jumlah){
+    cout << "+";
+    for (int i = 0; i < jumlah; i++){
+        cout << string(lebar[i] + 2, '-') << "+";
+    }
+    cout << endl;
+}
+
+void cetakBarisTabel(const string isi[], const int lebar[], const bool rataKanan[], int jumlah){
+    cout << "|";
+    for (int i = 0; i < jumlah; i++){
+        string teks = convertStrToUpper(isi[i]);
+        int spasi = lebar[i] - (int) teks.length();
+        if (spasi < 0){
+            spasi = 0;
+        }
+        cout << " ";
+        if (rataKanan[i]){
+            cout << string(spasi, ' ') << teks;
+        } else {
+            cout << teks << string(spasi, ' ');
+        }
+        cout << " |";
+    }
+    cout << endl;
+}
+
+void cetakTabel(const string header[], const BarisTabel baris[], int jumlahBaris,
+                int jumlahKolom, const bool rataKanan[]){
+    if (jumlahKolom <= 0 || jumlahKolom > KOLOM_MAKS){
+        return;
+    }
+
+    int lebar[KOLOM_MAKS];
+    for (int c = 0; c < jumlahKolom; c++){
+        lebar[c] = (int) header[c].length();
+    }
+    for (int r = 0; r < jumlahBaris; r++){
+        for (int c = 0; c < jumlahKolom; c++){
+            int panjang = (int) baris[r].sel[c].length();
+            if (panjang > lebar[c]){
+                lebar[c] = panjang;
+            }
+        }
+    }
+
+    bool rataKiri[KOLOM_MAKS];
+    string barisHeader[KOLOM_MAKS];
+    for (int c = 0; c < KOLOM_MAKS; c++){
+        rataKiri[c] = false;
+        if (c < jumlahKolom){
+            barisHeader[c] = header[c];
+        }
+    }
+
+    cetakGarisTabel(lebar, jumlahKolom);
+    cetakBarisTabel(barisHeader, lebar, rataKiri, jumlahKolom);
+    cetakGarisTabel(lebar, jumlahKolom);
+    for (int r = 0; r < jumlahBaris; r++){
+        cetakBarisTabel(baris[r].sel, lebar, rataKanan, jumlahKolom);
+    }
+    cetakGarisTabel(lebar, jumlahKolom);
+}
+
+void cetakDetailTabel(const string label[], const string nilai[], int jumlah){
+    int lebarLabel = 5;
+    int lebarNilai = 5;
+    for (int i = 0; i < jumlah; i++){
+        if ((int) label[i].length() > lebarLabel){
+            lebarLabel = (int) label[i].length();
+        }
+        if ((int) nilai[i].length() > lebarNilai){
+            lebarNilai = (int) nilai[i].length();
+        }
+    }
+
+    int lebar[2] = {lebarLabel, lebarNilai};
+    bool rataKanan[2] = {false, false};
+    string header[2] = {"FIELD", "NILAI"};
+    cetakGarisTabel(lebar, 2);
+    cetakBarisTabel(header, lebar, rataKanan, 2);
+    cetakGarisTabel(lebar, 2);
+    for (int i = 0; i < jumlah; i++){
+        string isi[2];
+        isi[0] = label[i];
+        isi[1] = nilai[i];
+        cetakBarisTabel(isi, lebar, rataKanan, 2);
+    }
+    cetakGarisTabel(lebar, 2);
 }
