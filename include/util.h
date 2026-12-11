@@ -5,6 +5,8 @@
 #include <string>
 using namespace std;
 
+const int BATAS_ANGKA = 2147483647;
+
 // colors
 const string BLUE   = "\033[34m";
 const string RED    = "\033[31m";

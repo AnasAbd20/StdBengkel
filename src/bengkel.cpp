@@ -1,6 +1,5 @@
 #include "bengkel.h"
 
-const int BATAS_ANGKA = 2147483647;
 
 string formatAngka(long long nilai){
     string angka = to_string(nilai);
