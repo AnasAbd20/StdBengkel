@@ -4,12 +4,12 @@
 
 #include "mll.h"
 
-typedef adrServis ServiceAddress;
+typedef adrServis adrServis;
 typedef struct elmWorkOrder *adrWorkOrder;
 
 struct elmWorkOrder {
     int workOrderNumber; //key, misal 101
-    ServiceAddress service;
+    adrServis service;
     adrWorkOrder left;
     adrWorkOrder right;
 };
@@ -18,15 +18,15 @@ struct BSTWorkOrder {
     adrWorkOrder root;
 };
 
-adrWorkOrder allocateWorkOrder(int workOrderNumber, ServiceAddress service);
+adrWorkOrder allocateWorkOrder(int workOrderNumber, adrServis service);
 void deallocateWorkOrder(adrWorkOrder node);
 
-bool insertNodeWorkOrder(adrWorkOrder &root, int workOrderNumber, ServiceAddress service);
+bool insertNodeWorkOrder(adrWorkOrder &root, int workOrderNumber, adrServis service);
 adrWorkOrder findNodeWorkOrder(int workOrderNumber, adrWorkOrder root);
 adrWorkOrder deleteNodeWorkOrder(adrWorkOrder root, int workOrderNumber);
 
 void createBST(BSTWorkOrder &tree);
-bool insertWorkOrder(BSTWorkOrder &tree, int workOrderNumber, ServiceAddress service);
+bool insertWorkOrder(BSTWorkOrder &tree, int workOrderNumber, adrServis service);
 adrWorkOrder searchWorkOrder(BSTWorkOrder tree, int workOrderNumber);
 bool deleteWorkOrder(BSTWorkOrder &tree, int workOrderNumber);
 

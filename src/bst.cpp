@@ -2,7 +2,7 @@
 #include <iostream>
 using namespace std;
 
-adrWorkOrder allocateWorkOrder(int workOrderNumber, ServiceAddress service){
+adrWorkOrder allocateWorkOrder(int workOrderNumber, adrServis service){
     if (service == nullptr) {
         return nullptr;
     }
@@ -20,7 +20,7 @@ void deallocateWorkOrder(adrWorkOrder node){
 
 //========================= Node Work Order ========================
 
-bool insertNodeWorkOrder(adrWorkOrder &root, int workOrderNumber, ServiceAddress service){
+bool insertNodeWorkOrder(adrWorkOrder &root, int workOrderNumber, adrServis service){
     if (root == nullptr) {
         root = allocateWorkOrder(workOrderNumber, service);
         return true;
@@ -83,7 +83,7 @@ void createBST(BSTWorkOrder &tree){
     tree.root = nullptr;
 }
 
-bool insertWorkOrder(BSTWorkOrder &tree, int workOrderNumber, ServiceAddress service) {
+bool insertWorkOrder(BSTWorkOrder &tree, int workOrderNumber, adrServis service) {
     return insertNodeWorkOrder(tree.root, workOrderNumber, service);
 }
 
