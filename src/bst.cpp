@@ -142,14 +142,20 @@ int heightBST(adrWorkOrder node){
     int tinggiKanan = heightBST(node->right);
     return 1 + (tinggiKiri > tinggiKanan ? tinggiKiri : tinggiKanan);
 }
-int countNodeBST(adrWorkOrder node){
+int countNodesBST(adrWorkOrder node){
     if (node == nullptr) {
         return 0;
     }
-    return 1 + countNodeBST(node->left) + countNodeBST(node->right);
+    return 1 + countNodesBST(node->left) + countNodesBST(node->right);
 }
 
 int countLeafBST(adrWorkOrder node){
-
+    if (node == nullptr){
+        return 0;
+    }
+    if (node->left == nullptr && node->right == nullptr){
+        return 1;
+    }
+    return countLeafBST(node->left) + countLeafBST(node->right);
 }
 

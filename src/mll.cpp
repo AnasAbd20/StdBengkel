@@ -161,7 +161,7 @@ void deleteAfterKendaraan(ListKendaraan &L, adrKendaraan &p, adrKendaraan prec){
 void deleteFirstServis(ListServis &L, adrServis &p){
     if(isEmptyServis(L)){
         p = nullptr;
-    if (L.first == L.last){
+    }else if (L.first == L.last){
         L.first = nullptr;
         L.last = nullptr;
     }else{
@@ -267,7 +267,7 @@ adrServis findServisByIdWO(ListServis L, int key){
     bool found = false;
     while (p != nullptr && !found){
         if (p->info.idWorkOrder == key){
-            found == true;
+            found = true;
         }else{
             p = p->next;
         }

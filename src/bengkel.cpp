@@ -72,7 +72,7 @@ void clearBengkel(ListMekanik &LM, ListKendaraan &LK, ListServis &LS, BSTWorkOrd
 }
 
 void printMenu(){
-    cout << BLUE;
+    cout << GREEN;
     cout << "\n========================================" << endl;
     cout << "        SISTEM MANAJEMEN BENGKEL        " << endl;
     cout << "========================================" << endl;
@@ -672,6 +672,7 @@ void printStatistik(ListMekanik LM, ListKendaraan LK, ListServis LS){
     }
 
     // Mekanik pendapatan tertinggi
+    // Pendapatan ()
     adrMekanik m = LM.first;
     adrMekanik topMekanik = nullptr;
     long long maxPendapatan = -1;
@@ -758,7 +759,7 @@ void reminderServis(ListKendaraan LK, ListServis LS){
 
 void printInfoBST(BSTWorkOrder treeWO){
     cout << "\n--- INFO STRUKTUR BST WORK ORDER ---" << endl;
-    int totalNode = countBST(treeWO.root);
+    int totalNode = countNodesBST(treeWO.root);
     int tinggi = heightBST(treeWO.root);
     adrWorkOrder minNode = findMinWorkOrder(treeWO.root);
     adrWorkOrder maxNode = findMaxWorkOrder(treeWO.root);
@@ -1030,62 +1031,116 @@ void hapusMekanikById(ListMekanik &LM, ListServis &LS, BSTWorkOrder &treeWO, str
     cout << GREEN << "Mekanik " << idMekanik << " beserta riwayat servisnya berhasil dihapus." << RESET << endl;
 }
 
+adrServis lastServisByKendaraan(ListServis LS, string platNomor){
+    adrServis p = LS.last;
+    bool found = false;
+    while (p != nullptr && !found){
+        if (p->kendaraan != nullptr && p->kendaraan->info.platNomor == platNomor){
+            found = true;
+        } else {
+            p = p->prev;
+        }
+    }
+    return p;
+}
+
+int countServisByStatus(ListServis LS, string status){
+    int count = 0;
+    adrServis p = LS.first;
+    while (p != nullptr){
+        if (p->info.status == status){
+            count++;
+        }
+        p = p->next;
+    }
+    return count;
+}
+
+int countServisByBulan(ListServis LS, int bulan){
+    int count = 0;
+    adrServis p = LS.first;
+    while (p != nullptr){
+        if (getBulan(p->info.tanggalServis) == bulan){
+            count++;
+        }
+        p = p->next;
+    }
+    return count;
+}
+
 // Data Dummy (MLL + BST)
 void dummy(ListMekanik &LM, ListKendaraan &LK, ListServis &LS, BSTWorkOrder &treeWO){
-    Mekanik m1 = {"M001", "Budi", "MESIN"};
-    Mekanik m2 = {"M002", "Andi", "BODY"};
-    Mekanik m3 = {"M003", "Siti", "KELISTRIKAN"};
-    Mekanik m4 = {"M004", "Rina", "MESIN"};
-    Mekanik m5 = {"M005", "Dewi", "BODY"};
+    // 10 Data Dummy Mekanik
+    Mekanik dataMekanik[10] = {
+        {"M001", "Budi Santoso",    "MESIN"},
+        {"M002", "Andi Pratama",    "BODY"},
+        {"M003", "Siti Rahmawati",  "KELISTRIKAN"},
+        {"M004", "Rina Marlina",    "MESIN"},
+        {"M005", "Dewi Lestari",    "BODY"},
+        {"M006", "Fajar Nugroho",   "KELISTRIKAN"},
+        {"M007", "Hendra Wijaya",   "MESIN"},
+        {"M008", "Gilang Ramadhan", "BODY"},
+        {"M009", "Nadia Putri",     "KELISTRIKAN"},
+        {"M010", "Rizky Fauzan",    "MESIN"}
+    };
 
-    adrMekanik pm1 = allocateMekanik(m1);
-    adrMekanik pm2 = allocateMekanik(m2);
-    adrMekanik pm3 = allocateMekanik(m3);
-    adrMekanik pm4 = allocateMekanik(m4);
-    adrMekanik pm5 = allocateMekanik(m5);
+    adrMekanik pm[10];
+    for (int i = 0; i < 10; i++){
+        pm[i] = allocateMekanik(dataMekanik[i]);
+        insertFirstMekanik(LM, pm[i]);
+    }
 
-    insertFirstMekanik(LM, pm1);
-    insertFirstMekanik(LM, pm2);
-    insertFirstMekanik(LM, pm3);
-    insertFirstMekanik(LM, pm4);
-    insertFirstMekanik(LM, pm5);
+    // 10 Data Dummy Kendaraan
+    Kendaraan dataKendaraan[10] = {
+        {"B1234XYZ", "Toyota Avanza",      2020, "John Doe"},
+        {"B5678ABC", "Honda Brio",         2019, "Jane Smith"},
+        {"D9876DEF", "Suzuki Ertiga",      2021, "Ahmad Fauzi"},
+        {"D4321GHI", "Mitsubishi Xpander", 2022, "Alice Tan"},
+        {"B8765JKL", "Daihatsu Terios",    2023, "Bob Santoso"},
+        {"D1122MNO", "Toyota Innova",      2021, "Citra Kirana"},
+        {"B3344PQR", "Honda HR-V",         2022, "Dimas Anggara"},
+        {"D5566STU", "Hyundai Stargazer",  2023, "Eka Saputra"},
+        {"B7788VWX", "Mazda CX-5",         2020, "Farhan Hakim"},
+        {"D9900YZA", "Nissan Livina",      2018, "Gita Gutawa"}
+    };
 
-    Kendaraan k1 = {"B1234XYZ", "Toyota", 2020, "John"};
-    Kendaraan k2 = {"B5678ABC", "Honda", 2019, "Doe"};
-    Kendaraan k3 = {"B9876DEF", "Suzuki", 2021, "Jane"};
-    Kendaraan k4 = {"B4321GHI", "Mitsubishi", 2022, "Alice"};
-    Kendaraan k5 = {"B8765JKL", "Daihatsu", 2023, "Bob"};
+    adrKendaraan pk[10];
+    for (int i = 0; i < 10; i++){
+        pk[i] = allocateKendaraan(dataKendaraan[i]);
+        insertLastKendaraan(LK, pk[i]);
+    }
 
-    adrKendaraan pk1 = allocateKendaraan(k1);
-    adrKendaraan pk2 = allocateKendaraan(k2);
-    adrKendaraan pk3 = allocateKendaraan(k3);
-    adrKendaraan pk4 = allocateKendaraan(k4);
-    adrKendaraan pk5 = allocateKendaraan(k5);
+    // 20 Data Dummy Servis (urutan tanggal kronologis, ID WO seimbang untuk BST)
+    Servis dataServis[20] = {
+        {1010, "MESIN",       250000, 180000, "SELESAI", "2026-01-12"},
+        {1005, "BODY",        300000, 220000, "SELESAI", "2026-02-05"},
+        {1015, "KELISTRIKAN", 150000,  95000, "SELESAI", "2026-02-20"},
+        {1003, "MESIN",       275000, 310000, "SELESAI", "2026-03-14"},
+        {1008, "BODY",        400000, 350000, "SELESAI", "2026-04-02"},
+        {1012, "KELISTRIKAN", 175000, 120000, "SELESAI", "2026-04-19"},
+        {1018, "MESIN",       320000, 450000, "SELESAI", "2026-05-08"},
+        {1001, "BODY",        220000, 150000, "SELESAI", "2026-05-27"},
+        {1004, "KELISTRIKAN", 200000, 160000, "SELESAI", "2026-06-11"},
+        {1006, "MESIN",       280000, 200000, "SELESAI", "2026-07-03"},
+        {1009, "BODY",        350000, 280000, "SELESAI", "2026-07-24"},
+        {1011, "KELISTRIKAN", 160000, 110000, "SELESAI", "2026-08-15"},
+        {1014, "MESIN",       300000, 390000, "SELESAI", "2026-09-09"},
+        {1016, "BODY",        260000, 190000, "SELESAI", "2026-10-01"},
+        {1020, "KELISTRIKAN", 190000, 140000, "PROSES",  "2026-11-12"},
+        {1002, "MESIN",       310000, 270000, "PROSES",  "2026-11-25"},
+        {1007, "BODY",        380000, 300000, "PROSES",  "2026-12-02"},
+        {1013, "KELISTRIKAN", 170000, 130000, "PROSES",  "2026-12-05"},
+        {1017, "MESIN",       290000, 340000, "PROSES",  "2026-12-09"},
+        {1019, "MESIN",       240000, 175000, "PROSES",  "2026-12-11"}
+    };
 
-    insertLastKendaraan(LK, pk1);
-    insertLastKendaraan(LK, pk2);
-    insertLastKendaraan(LK, pk3);
-    insertLastKendaraan(LK, pk4);
-    insertLastKendaraan(LK, pk5);
+    // Mapping indeks mekanik & kendaraan (spesialisasi mekanik sesuai jenis servis)
+    int idxMek[20]  = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 2, 0, 4, 5, 3, 7, 8, 6, 9};
+    int idxKend[20] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
 
-    // Beberapa work order dummy agar tree BST tidak seimbang/skewed dan siap diuji
-    Servis s1 = {1002, "MESIN", 200000, 150000, "SELESAI", "2026-04-10"};
-    Servis s2 = {1001, "BODY", 300000, 250000, "SELESAI", "2026-05-15"};
-    Servis s3 = {1004, "KELISTRIKAN", 150000, 100000, "PROSES", "2026-11-20"};
-    Servis s4 = {1003, "MESIN", 250000, 300000, "PROSES", "2026-12-01"};
-
-    adrServis ps1 = allocateServis(s1, pm1, pk1);
-    adrServis ps2 = allocateServis(s2, pm2, pk2);
-    adrServis ps3 = allocateServis(s3, pm3, pk3);
-    adrServis ps4 = allocateServis(s4, pm4, pk1);
-
-    insertLastServis(LS, ps1);
-    insertLastServis(LS, ps2);
-    insertLastServis(LS, ps3);
-    insertLastServis(LS, ps4);
-
-    insertWorkOrder(treeWO, ps1->info.idWorkOrder, ps1);
-    insertWorkOrder(treeWO, ps2->info.idWorkOrder, ps2);
-    insertWorkOrder(treeWO, ps3->info.idWorkOrder, ps3);
-    insertWorkOrder(treeWO, ps4->info.idWorkOrder, ps4);
+    for (int i = 0; i < 20; i++){
+        adrServis ps = allocateServis(dataServis[i], pm[idxMek[i]], pk[idxKend[i]]);
+        insertLastServis(LS, ps);
+        insertWorkOrder(treeWO, ps->info.idWorkOrder, ps);
+    }
 }

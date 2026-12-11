@@ -57,7 +57,7 @@ string convertBulan(int bulan){
 }
 
 string convertStrToUpper(string str){
-    for(int i = 0; i < str.length(); i++){
+    for(size_t i = 0; i < str.length(); i++){
         str[i] = toupper(str[i]);
     }
     return str;

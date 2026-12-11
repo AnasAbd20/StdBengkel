@@ -52,4 +52,10 @@ void hapusServisByIdWO(ListServis &LS, BSTWorkOrder &treeWO, int idWO);
 void hapusKendaraanByPlat(ListKendaraan &LK, ListServis &LS, BSTWorkOrder &treeWO, string platNomor);
 void hapusMekanikById(ListMekanik &LM, ListServis &LS, BSTWorkOrder &treeWO, string idMekanik);
 
+
+//
+adrServis lastServisByKendaraan(ListServis LS, string platNomor);
+int countServisByStatus(ListServis LS, string status);
+
+int countServisByBulan(ListServis LS, int bulan);
 #endif // BENGKEL_H_INCLUDED
