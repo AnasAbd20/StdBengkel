@@ -201,6 +201,26 @@ void deleteAfterServis(ListServis &L, adrServis &p, adrServis prec){
         p = nullptr;
     }
 }
+void deleteServisByKendaraan(ListServis &L, string platNomor){
+    adrServis cur = L.first;
+    while (cur != nullptr){
+        adrServis nextNode = cur->next;
+        if (cur->kendaraan != nullptr && cur->kendaraan->info.platNomor == platNomor){
+            adrServis del = nullptr;
+            if (cur == L.first){
+                deleteFirstServis(L, del);
+            } else if (cur == L.last){
+                deleteLastServis(L, del);
+            } else {
+                deleteAfterServis(L, del, cur->prev);
+            }
+            if (del != nullptr){
+                delete del;
+            }
+        }
+        cur = nextNode;
+    }
+}
 
 // search find functions
 adrKendaraan findKendaraanByPlatNomor(ListKendaraan L, string platNomor){

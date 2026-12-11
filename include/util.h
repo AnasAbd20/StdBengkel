@@ -15,13 +15,11 @@ const string RESET  = "\033[0m";
 int getTahun(string tanggalServis);
 int getBulan(string tanggalServis);
 int getHari(string tanggalServis);
-
-
-
+int daysInMonth(int year, int month);
 
 
 string convertBulan(int bulan);
-
 string convertStrToUpper(string str);
+bool isValidTanggal(string tanggalServis);
 
 #endif // UTIL_H_INCLUDED

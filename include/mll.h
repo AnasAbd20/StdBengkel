@@ -39,8 +39,8 @@ struct elmServis{
     Servis info;
     adrServis next;
     adrServis prev;
-    adrMekanik mekanik; // relasi ke mekanik yang menangani servis (bisa lebih dari 1 per servis)
-    adrKendaraan kendaraan; // relasi ke kendaraan yang diservis (hanya 1 kendaraan per servis)
+    adrMekanik mekanik; // relasi ke mekanik yang menangani servis 
+    adrKendaraan kendaraan; // relasi ke kendaraan yang diservis 
 };
 
 struct ListMekanik{
