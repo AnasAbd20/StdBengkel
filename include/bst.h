@@ -19,6 +19,7 @@ struct BSTWorkOrder {
 };
 
 adrWorkOrder allocateWorkOrder(int workOrderNumber, ServiceAddress service);
+void deallocateWorkOrder(adrWorkOrder node);
 
 bool insertNodeWorkOrder(adrWorkOrder &root, int workOrderNumber, ServiceAddress service);
 adrWorkOrder findNodeWorkOrder(int workOrderNumber, adrWorkOrder root);
