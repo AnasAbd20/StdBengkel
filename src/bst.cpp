@@ -78,7 +78,7 @@ void createBST(BSTWorkOrder &tree){
     tree.root = nullptr;
 }
 
-bool insertWorkOrder(BSTWorkOrder &tree, int workOrderNumber, ServiceAddress service) {
+bool insertWorkOrder(BSTWorkOrder &tree, int workOrderNumber, adrServis service) {
     return insertNodeWorkOrder(tree.root, workOrderNumber, service);
 }
 
@@ -150,6 +150,6 @@ int countNodeBST(adrWorkOrder node){
 }
 
 int countLeafBST(adrWorkOrder node){
-    
+
 }
 
