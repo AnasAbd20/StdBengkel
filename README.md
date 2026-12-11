@@ -26,8 +26,8 @@ StdBengkel adalah aplikasi **konsol C++** untuk mengelola kendaraan, mekanik, da
 - [x] Menghitung jumlah Kendaraan (Child) dari Mekanik (Parent) tertentu dan jumlah Mekanik (Parent) dari Kendaraan (Child) tertentu.
 
 ### Fungsionalitas Umum BST
-- [x] Insert node berdasarkan key yang ditentukan pada tiap topik.
-- [x] Mencari node berdasarkan key.
+- [x] Insert node berdasarkan key yang ditentukan pada tiap topik (ID Work Order).
+- [x] Mencari node berdasarkan key (ID Work Order).
 - [x] Menghapus node (kasus daun, satu anak, dan dua anak).
 - [x] Traversal in-order, pre-order, dan post-order.
 - [x] Menampilkan nilai minimum, maksimum tinggi pohon, dan jumlah node.
@@ -39,7 +39,6 @@ StdBengkel adalah aplikasi **konsol C++** untuk mengelola kendaraan, mekanik, da
 
 ### Fungsionalitas Saran (Opsional)
 - [x] Pengingat servis berkala berdasarkan tanggal servis terakhir.
-- [] Garansi servis 7 hari untuk pekerjaan yang sama.
 - [x] Rekap pendapatan bengkel per bulan.
 
 ## Struktur proyek
