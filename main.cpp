@@ -8,7 +8,7 @@ int main(){
     ListServis LS;
     BSTWorkOrder treeWO;
 
-    createListBengkel(LM, LK, LS, treeWO);
+    createListnBST(LM, LK, LS, treeWO);
     dummy(LM, LK, LS, treeWO);
 
     pilihMenu(LM, LK, LS, treeWO);
