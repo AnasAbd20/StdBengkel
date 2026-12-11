@@ -2,6 +2,7 @@
 #define BENGKEL_H_INCLUDED
 #include "mll.h"
 #include "bst.h"
+#include "util.h"
 #include <iostream>
 using namespace std;
 

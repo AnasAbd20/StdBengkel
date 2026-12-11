@@ -93,6 +93,10 @@ void createListBengkel(ListMekanik &LM, ListKendaraan &LK, ListServis &LS){
     createListServis(LS);
 }
 
+void createBSTBengkel(BSTWorkOrder root){
+    createBST(root);
+}
+
 Servis inputServis(int idWO){
     Servis dataServis;
     dataServis.idWorkOrder = idWO;
@@ -134,7 +138,7 @@ void orderServis(ListServis &LS, ListKendaraan LK, ListMekanik LM, string platno
 void checkServis(ListServis LS){
 
     if (!isEmptyServis(LS)){
-        cout << "BELUM ADA DATA SERVIS." << ENDL;
+        cout << "BELUM ADA DATA SERVIS." << endl;
         return;
     }
     int idWO;
@@ -176,6 +180,21 @@ void completeServis(ListServis &LS){
         return;
     }
     
+    //
+    int idWO;
+    cout << "MASUKKAN ID WORK ORDER YANG INGIN DISELESAIKAN: ";
+    cin >> idWO;
+    adrServis target = findServisByIdWO(LS, idWO);
+    if (target == nullptr){
+        cout << "WORK ORDER #" << idWO << " TIDAK DITEMUKAN." << endl;
+    }else if (target->info.status == "SELESAI"){
+        cout << "WORK ORDER #" << idWO << " SUDAH BERSTATUS 'SELESAI'.";
+    }else{
+        target->info.status = "SELESAI";
+        int total = hitungTotalBiaya(target);
+        cout << "WORK ORDER #" <<idWO << " BERHASIL DISELESAIKAN!" << endl;
+        cout << "TOTAL TAGIHAN (JASA + SUKU CADANG): RP "<< total << endl;
+    }
 }
 
 // find mekanik bess 
@@ -209,7 +228,7 @@ int generateIdWO(ListServis LS){
     int maxID = 1000;
     adrServis p = LS.first;
     while (p != nullptr){
-        if (p->info.idWorkOrder > max){
+        if (p->info.idWorkOrder > maxID){
             maxID = p->info.idWorkOrder;
         }
         p = p->next;
