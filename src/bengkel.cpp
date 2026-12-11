@@ -56,7 +56,7 @@ bool isValidServiceType(const string &type){
     return type == "MESIN" || type == "BODY" || type == "KELISTRIKAN";
 }
 
-void createListBengkel(ListMekanik &LM, ListKendaraan &LK, ListServis &LS, BSTWorkOrder &treeWO){
+void createListnBST(ListMekanik &LM, ListKendaraan &LK, ListServis &LS, BSTWorkOrder &treeWO){
     createListMekanik(LM);
     createListKendaraan(LK);
     createListServis(LS);
