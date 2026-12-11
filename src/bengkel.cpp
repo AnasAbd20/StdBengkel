@@ -102,7 +102,7 @@ void printMenu(){
 }
 
 void printSubMenu(int menu){
-    cout << BLUE;
+    cout << CYAN;
     if (menu == 5){
         cout << "\n--- SUBMENU: DAFTAR MASTER ---" << endl;
         cout << "1. DAFTAR SEMUA KENDARAAN" << endl;
