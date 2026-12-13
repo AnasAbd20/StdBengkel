@@ -989,7 +989,6 @@ void reminderServis(ListKendaraan LK, ListServis LS){
 void printInfoBST(BSTWorkOrder treeWO){
     cout << "\n--- INFO STRUKTUR BST WORK ORDER ---" << endl;
     int totalNode = countNodesBST(treeWO.root);
-    int totalLeaf = countLeafBST(treeWO.root);
     int tinggi = heightBST(treeWO.root);
     adrWorkOrder minNode = findMinWorkOrder(treeWO.root);
     adrWorkOrder maxNode = findMaxWorkOrder(treeWO.root);
