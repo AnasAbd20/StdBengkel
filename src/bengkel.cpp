@@ -345,7 +345,7 @@ Servis inputServis(int idWO){
         return dataServis;
     }
 
-    cout << "MASUKKAN BIAYA JASA: ";
+    cout << "MASUKKAN BIAYA JASA (RP): ";
     if (!readNumber(dataServis.biayaJasa)){
         return dataServis;
     }
@@ -354,7 +354,7 @@ Servis inputServis(int idWO){
         return dataServis;
     }
 
-    cout << "MASUKKAN BIAYA SUKU CADANG: ";
+    cout << "MASUKKAN BIAYA SUKU CADANG (RP): ";
     if (!readNumber(dataServis.biayaSukuCadang)){
         return dataServis;
     }
@@ -729,6 +729,7 @@ void tampilSemuaServis(ListServis LS){
                         "SUKU CADANG", "TOTAL", "STATUS"};
     bool rataKanan[9] = {true, false, false, false, false, true, true, true, false};
     cetakTabel(header, baris, no, 9, rataKanan);
+    cout << "TOTAL WORK ORDER: " << no + 1 << endl;
 }
 
 void printStatistik(ListMekanik LM, ListKendaraan LK, ListServis LS){
