@@ -274,14 +274,15 @@ adrServis lastServisByKendaraan(ListServis LS, string platNomor){
 
 adrServis lastServisSelesaiByKendaraan(ListServis LS, string platNomor){
     adrServis p = LS.last;
-    while (p != nullptr){
+    bool found = false;
+    while (p != nullptr && !found){
         if (p->kendaraan != nullptr && p->kendaraan->info.platNomor == platNomor
             && p->info.status == "SELESAI"){
-            return p;
+            found = true;
         }
         p = p->prev;
     }
-    return nullptr;
+    return p;
 }
 
 // counting functions
