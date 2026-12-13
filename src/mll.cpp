@@ -279,8 +279,9 @@ adrServis lastServisSelesaiByKendaraan(ListServis LS, string platNomor){
         if (p->kendaraan != nullptr && p->kendaraan->info.platNomor == platNomor
             && p->info.status == "SELESAI"){
             found = true;
+        }else{
+            p = p->prev;
         }
-        p = p->prev;
     }
     return p;
 }
