@@ -729,7 +729,7 @@ void tampilSemuaServis(ListServis LS){
                         "SUKU CADANG", "TOTAL", "STATUS"};
     bool rataKanan[9] = {true, false, false, false, false, true, true, true, false};
     cetakTabel(header, baris, no, 9, rataKanan);
-    cout << "TOTAL WORK ORDER: " << no + 1 << endl;
+    cout << "TOTAL WORK ORDER: " << no << endl;
 }
 
 void printStatistik(ListMekanik LM, ListKendaraan LK, ListServis LS){
