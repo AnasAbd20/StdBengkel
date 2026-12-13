@@ -26,6 +26,25 @@ int daysInMonth(int year, int month);
 /* IS: year adalah tahun dan month adalah nomor bulan.
    FS: Mengembalikan jumlah hari bulan itu (memperhitungkan kabisat), atau 0 jika bulan tidak valid. */
 
+
+string formatAngka(long long nilai);
+/* IS: nilai nominal tersedia.
+   FS: Menghasilkan teks angka dengan pemisah ribuan titik. */
+string rupiah(long long nilai);
+/* IS: nilai nominal tersedia.
+   FS: Menghasilkan teks "RP " dan angka berformat ribuan. */
+bool parseNumber(const string &input, int &number);
+/* IS: input adalah teks; number berisi nilai lama.
+   FS: True dan number diperbarui jika angka desimal nonnegatif valid; selain itu false dan number tetap. */
+bool readNumber(int &number);
+/* IS: cin siap dibaca; number berisi nilai lama.
+   FS: True dan number diisi jika token angka valid; selain itu false. */
+bool readDate(string &date);
+/* IS: cin siap dibaca.
+   FS: date diisi tanggal valid dan true dikembalikan; false jika input gagal. */
+bool isValidServiceType(const string &type);
+/* IS: type berisi teks jenis.
+   FS: True hanya untuk MESIN, BODY, atau KELISTRIKAN. */
 string convertBulan(int bulan);
 /* IS: bulan adalah nomor bulan.
    FS: Mengembalikan nama bulan berhuruf kapital, atau "-" jika di luar 1..12. */

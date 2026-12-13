@@ -1,61 +1,6 @@
 #include "bengkel.h"
 
 
-string formatAngka(long long nilai){
-    string angka = to_string(nilai);
-    for (int i = (int) angka.length() - 3; i > 0; i -= 3){
-        angka.insert(i, ".");
-    }
-    return angka;
-}
-
-string rupiah(long long nilai){
-    return "RP " + formatAngka(nilai);
-}
-
-bool parseNumber(const string &input, int &number){
-    int result = 0;
-    bool valid = !input.empty();
-    for (size_t i = 0; i < input.length() && valid; i++){
-        int digit = input[i] - '0';
-        if (digit < 0 || digit > 9 || result > (BATAS_ANGKA - digit) / 10){
-            valid = false;
-        } else {
-            result = result * 10 + digit;
-        }
-    }
-    if (valid){
-        number = result;
-    }
-    return valid;
-}
-
-bool readNumber(int &number){
-    string input;
-    if (!(cin >> input)){
-        return false;
-    }
-    if (!parseNumber(input, number)){
-        cout << RED << "INPUT TIDAK VALID! MASUKKAN ANGKA BULAT NONNEGATIF." << RESET << endl;
-        cin.ignore(1000, '\n');
-        return false;
-    }
-    return true;
-}
-
-bool readDate(string &date){
-    cin >> date;
-    while (cin && !isValidTanggal(date)){
-        cout << RED << "TANGGAL TIDAK VALID! GUNAKAN YYYY-MM-DD: " << RESET;
-        cin >> date;
-    }
-    return !cin.fail();
-}
-
-bool isValidServiceType(const string &type){
-    return type == "MESIN" || type == "BODY" || type == "KELISTRIKAN";
-}
-
 void createListnBST(ListMekanik &LM, ListKendaraan &LK, ListServis &LS, BSTWorkOrder &treeWO){
     createListMekanik(LM);
     createListKendaraan(LK);

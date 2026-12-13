@@ -7,24 +7,6 @@
 #include "util.h"
 using namespace std;
 
-string formatAngka(long long nilai);
-/* IS: nilai nominal tersedia.
-   FS: Menghasilkan teks angka dengan pemisah ribuan titik. */
-string rupiah(long long nilai);
-/* IS: nilai nominal tersedia.
-   FS: Menghasilkan teks "RP " dan angka berformat ribuan. */
-bool parseNumber(const string &input, int &number);
-/* IS: input adalah teks; number berisi nilai lama.
-   FS: True dan number diperbarui jika angka desimal nonnegatif valid; selain itu false dan number tetap. */
-bool readNumber(int &number);
-/* IS: cin siap dibaca; number berisi nilai lama.
-   FS: True dan number diisi jika token angka valid; selain itu false. */
-bool readDate(string &date);
-/* IS: cin siap dibaca.
-   FS: date diisi tanggal valid dan true dikembalikan; false jika input gagal. */
-bool isValidServiceType(const string &type);
-/* IS: type berisi teks jenis.
-   FS: True hanya untuk MESIN, BODY, atau KELISTRIKAN. */
 
 // Inisialisasi & Dummy Data
 void createListnBST(ListMekanik &LM, ListKendaraan &LK, ListServis &LS, BSTWorkOrder &treeWO);
