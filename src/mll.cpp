@@ -43,6 +43,22 @@ bool isEmptyServis(ListServis L){
     return (L.first == nullptr);
 }
 
+//isRelated
+bool isMekanikKendaraanBerelasi(ListServis LS, string idMekanik, string platNomor){
+    adrServis p = LS.first;
+    bool found = false;
+    while (p != nullptr && !found){
+        if (p->mekanik != nullptr && p->kendaraan != nullptr
+            && p->mekanik->info.id == idMekanik
+            && p->kendaraan->info.platNomor == platNomor){
+            found = true;
+        } else {
+            p = p->next;
+        }
+    }
+    return found;
+}
+
 // insert functions
 void insertFirstMekanik(ListMekanik &L, adrMekanik p){
     if(isEmptyMekanik(L)){

@@ -38,7 +38,7 @@ void dummy(ListMekanik &LM, ListKendaraan &LK, ListServis &LS, BSTWorkOrder &tre
 /* IS: semua struktur terinisialisasi kosong.
    FS: Data contoh mekanik, kendaraan, servis, serta indeks WO dimasukkan. */
 // Menus
-void printMenu();
+void printMenu(string judulBengkel);
 /* IS: cout siap digunakan.
    FS: Menu utama dicetak tanpa mengubah data. */
 void pilihMenu(ListMekanik &LM, ListKendaraan &LK, ListServis &LS, BSTWorkOrder &treeWO);

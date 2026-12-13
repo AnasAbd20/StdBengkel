@@ -93,6 +93,11 @@ bool isEmptyServis(ListServis L);
 /* IS: L terinisialisasi.
    FS: True jika L.first nullptr; L tetap. */
 
+// isRelated
+bool isMekanikKendaraanBerelasi(ListServis L, string idMekanik, string platNomor);
+/* IS: L terinisialisasi dengan relasi mekanik dan kendaraan valid.
+   FS: Mengembalikan true jika terdapat minimal satu servis yang menghubungkan idMekanik dan platNomor; selain itu false. */
+
 // insert functions
 void insertFirstMekanik(ListMekanik &L, adrMekanik p);
 /* IS: L terinisialisasi dan p simpul terlepas.
@@ -105,9 +110,6 @@ void insertLastKendaraan(ListKendaraan &L, adrKendaraan p);
 void insertLastServis(ListServis &L, adrServis p);
 /* IS: L terinisialisasi dan p simpul terlepas.
    FS: p menjadi simpul terakhir; first/last/prev terbarui. */
-void insertAfterServis(ListServis &L, adrServis p, adrServis prec);
-/* IS: prec simpul L, p simpul terlepas.
-   FS: p disisipkan sesudah prec. Deklarasi ini belum memiliki implementasi. */
 
 // delete functions
 void deleteFirstMekanik(ListMekanik &L, adrMekanik &p);

@@ -82,7 +82,7 @@ void clearBengkel(ListMekanik &LM, ListKendaraan &LK, ListServis &LS, BSTWorkOrd
     }
 }
 
-void printMenu(){
+void printMenu(string judulBengkel){
     cout << GREEN;
     cout << "\n========================================" << endl;
     cout << "        SISTEM MANAJEMEN BENGKEL        " << endl;
@@ -254,7 +254,7 @@ void pilihMenu(ListMekanik &LM, ListKendaraan &LK, ListServis &LS, BSTWorkOrder 
     int option;
 
     while (!exitMenu && cin){
-        printMenu();
+        printMenu("SISTEM MANAJEMEN BENGKEL");
         cout << "PILIH MENU: ";
 
         if (readNumber(option)){
@@ -994,14 +994,13 @@ void printInfoBST(BSTWorkOrder treeWO){
     adrWorkOrder minNode = findMinWorkOrder(treeWO.root);
     adrWorkOrder maxNode = findMaxWorkOrder(treeWO.root);
 
-    string label[6] = {"TOTAL NODE BST", "TOTAL LEAF BST","HEIGHT BST", "MIN WORK ORDER", "MAX WORK ORDER", "TOTAL LEAF"};
-    string nilai[6];
+    string label[5] = {"TOTAL NODE BST", "HEIGHT BST", "MIN WORK ORDER", "MAX WORK ORDER", "TOTAL LEAF"};
+    string nilai[5];
     nilai[0] = to_string(totalNode);
-    nilai[1] = to_string(totalLeaf);
-    nilai[2] = to_string(tinggi);
-    nilai[3] = minNode != nullptr ? "#" + to_string(minNode->workOrderNumber) : "-";
-    nilai[4] = maxNode != nullptr ? "#" + to_string(maxNode->workOrderNumber) : "-";
-    nilai[5] = to_string(countLeafBST(treeWO.root));
+    nilai[1] = to_string(tinggi);
+    nilai[2] = minNode != nullptr ? "#" + to_string(minNode->workOrderNumber) : "-";
+    nilai[3] = maxNode != nullptr ? "#" + to_string(maxNode->workOrderNumber) : "-";
+    nilai[4] = to_string(countLeafBST(treeWO.root));
 
     cetakDetailTabel(label, nilai, 5);
 }
