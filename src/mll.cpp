@@ -74,23 +74,6 @@ void insertLastServis(ListServis &L, adrServis p){
     }
 }
 
-//Deleting
-void deleteMekanik(ListMekanik &L, adrMekanik &p, string idKey){
-    adrMekanik  prec;
-    if (!isEmptyMekanik(L)){
-        p = findMekanikById(L,idKey);
-        if (p == L.first){
-            deleteFirstMekanik(L,p);
-        }else{
-            prec = L.first;
-            while (prec->next != p){
-                prec = prec->next;
-            }
-            deleteAfterMekanik(L,p,prec);
-        }
-    }
-}
-
 // delete functions
 void deleteFirstMekanik(ListMekanik &L, adrMekanik &p){
     if (isEmptyMekanik(L)){
@@ -276,7 +259,30 @@ adrServis findServisByIdWO(ListServis L, int key){
     }
     return p;
 }
+adrServis lastServisByKendaraan(ListServis LS, string platNomor){
+    adrServis p = LS.last;
+    bool found = false;
+    while (p != nullptr && !found){
+        if (p->kendaraan != nullptr && p->kendaraan->info.platNomor == platNomor){
+            found = true;
+        } else {
+            p = p->prev;
+        }
+    }
+    return p;
+}
 
+adrServis lastServisSelesaiByKendaraan(ListServis LS, string platNomor){
+    adrServis p = LS.last;
+    while (p != nullptr){
+        if (p->kendaraan != nullptr && p->kendaraan->info.platNomor == platNomor
+            && p->info.status == "SELESAI"){
+            return p;
+        }
+        p = p->prev;
+    }
+    return nullptr;
+}
 
 // counting functions
 
@@ -337,6 +343,29 @@ int hitungBanyakServisByJenis(ListServis LS, string jenisServis){
     adrServis p = LS.first;
     while (p != nullptr){
         if(p->info.jenis == jenisServis){
+            count++;
+        }
+        p = p->next;
+    }
+    return count;
+}
+int countServisByStatus(ListServis LS, string status){
+    int count = 0;
+    adrServis p = LS.first;
+    while (p != nullptr){
+        if (p->info.status == status){
+            count++;
+        }
+        p = p->next;
+    }
+    return count;
+}
+
+int countServisByBulan(ListServis LS, int bulan){
+    int count = 0;
+    adrServis p = LS.first;
+    while (p != nullptr){
+        if (getBulan(p->info.tanggalServis) == bulan){
             count++;
         }
         p = p->next;

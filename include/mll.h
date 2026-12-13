@@ -159,7 +159,7 @@ adrServis lastServisByKendaraan(ListServis LS, string platNomor);
    FS: Mengembalikan servis paling akhir menurut urutan list untuk plat atau nullptr; LS tetap. */
 adrServis lastServisSelesaiByKendaraan(ListServis LS, string platNomor);
 /* IS: LS terinisialisasi.
-   FS: Mengembalikan servis selesai paling akhir menurut urutan list untuk plat atau nullptr; LS tetap. */
+   FS: Mengembalikan servis SELESAI paling akhir menurut urutan list untuk plat atau nullptr; LS tetap. */
 
 
 //counting functions

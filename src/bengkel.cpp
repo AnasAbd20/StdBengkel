@@ -425,6 +425,7 @@ void orderServis(ListServis &LS, ListKendaraan &LK, ListMekanik LM, BSTWorkOrder
             return;
         }
         insertLastServis(LS, p);
+        cout << GREEN << "MEKANIK OTOTMATIS TERPILIH: " << m->info.id << " - " << m->info.nama << " (" << m->info.spesialisasi << ")" << RESET << endl; 
 
         cout << GREEN << "SERVIS BERHASIL DITAMBAHKAN KE MLL & BST!" << RESET << endl;
 
@@ -987,17 +988,19 @@ void reminderServis(ListKendaraan LK, ListServis LS){
 void printInfoBST(BSTWorkOrder treeWO){
     cout << "\n--- INFO STRUKTUR BST WORK ORDER ---" << endl;
     int totalNode = countNodesBST(treeWO.root);
+    int totalLeaf = countLeafBST(treeWO.root);
     int tinggi = heightBST(treeWO.root);
     adrWorkOrder minNode = findMinWorkOrder(treeWO.root);
     adrWorkOrder maxNode = findMaxWorkOrder(treeWO.root);
 
-    string label[5] = {"TOTAL NODE BST", "HEIGHT BST", "MIN WORK ORDER", "MAX WORK ORDER", "TOTAL LEAF"};
-    string nilai[5];
+    string label[6] = {"TOTAL NODE BST", "TOTAL LEAF BST","HEIGHT BST", "MIN WORK ORDER", "MAX WORK ORDER", "TOTAL LEAF"};
+    string nilai[6];
     nilai[0] = to_string(totalNode);
-    nilai[1] = to_string(tinggi);
-    nilai[2] = minNode != nullptr ? "#" + to_string(minNode->workOrderNumber) : "-";
-    nilai[3] = maxNode != nullptr ? "#" + to_string(maxNode->workOrderNumber) : "-";
-    nilai[4] = to_string(countLeafBST(treeWO.root));
+    nilai[1] = to_string(totalLeaf);
+    nilai[2] = to_string(tinggi);
+    nilai[3] = minNode != nullptr ? "#" + to_string(minNode->workOrderNumber) : "-";
+    nilai[4] = maxNode != nullptr ? "#" + to_string(maxNode->workOrderNumber) : "-";
+    nilai[5] = to_string(countLeafBST(treeWO.root));
 
     cetakDetailTabel(label, nilai, 5);
 }
@@ -1263,54 +1266,6 @@ void hapusMekanikById(ListMekanik &LM, ListServis &LS, BSTWorkOrder &treeWO, str
     cout << GREEN << "MEKANIK " << idMekanik << " BESERTA RIWAYAT SERVISNYA BERHASIL DIHAPUS." << RESET << endl;
 }
 
-adrServis lastServisByKendaraan(ListServis LS, string platNomor){
-    adrServis p = LS.last;
-    bool found = false;
-    while (p != nullptr && !found){
-        if (p->kendaraan != nullptr && p->kendaraan->info.platNomor == platNomor){
-            found = true;
-        } else {
-            p = p->prev;
-        }
-    }
-    return p;
-}
-
-adrServis lastServisSelesaiByKendaraan(ListServis LS, string platNomor){
-    adrServis p = LS.last;
-    while (p != nullptr){
-        if (p->kendaraan != nullptr && p->kendaraan->info.platNomor == platNomor
-            && p->info.status == "SELESAI"){
-            return p;
-        }
-        p = p->prev;
-    }
-    return nullptr;
-}
-
-int countServisByStatus(ListServis LS, string status){
-    int count = 0;
-    adrServis p = LS.first;
-    while (p != nullptr){
-        if (p->info.status == status){
-            count++;
-        }
-        p = p->next;
-    }
-    return count;
-}
-
-int countServisByBulan(ListServis LS, int bulan){
-    int count = 0;
-    adrServis p = LS.first;
-    while (p != nullptr){
-        if (getBulan(p->info.tanggalServis) == bulan){
-            count++;
-        }
-        p = p->next;
-    }
-    return count;
-}
 
 // Data Dummy (MLL + BST)
 void dummy(ListMekanik &LM, ListKendaraan &LK, ListServis &LS, BSTWorkOrder &treeWO){
@@ -1334,8 +1289,8 @@ void dummy(ListMekanik &LM, ListKendaraan &LK, ListServis &LS, BSTWorkOrder &tre
         insertFirstMekanik(LM, pm[i]);
     }
 
-    // 10 Data Dummy Kendaraan
-    Kendaraan dataKendaraan[10] = {
+    // 10 + 2 Data Dummy Kendaraan
+    Kendaraan dataKendaraan[12] = {
         {"B1234XYZ", "TOYOTA AVANZA",      2020, "JOHN DOE"},
         {"B5678ABC", "HONDA BRIO",         2019, "JANE SMITH"},
         {"D9876DEF", "SUZUKI ERTIGA",      2021, "AHMAD FAUZI"},
@@ -1345,16 +1300,18 @@ void dummy(ListMekanik &LM, ListKendaraan &LK, ListServis &LS, BSTWorkOrder &tre
         {"B3344PQR", "HONDA HR-V",         2022, "DIMAS ANGGARA"},
         {"D5566STU", "HYUNDAI STARGAZER",  2023, "EKA SAPUTRA"},
         {"B7788VWX", "MAZDA CX-5",         2020, "FARHAN HAKIM"},
-        {"D9900YZA", "NISSAN LIVINA",      2018, "GITA GUTAWA"}
+        {"D9900YZA", "NISSAN LIVINA",      2018, "GITA GUTAWA"},
+        {"B1481XBB", "LAMBORGHINI URUS",   2022, "BRO FAHMI"},
+        {"B0101PWW", "FERRARI VARIO",      2022, "BRO FAHMI"}
     };
 
-    adrKendaraan pk[10];
-    for (int i = 0; i < 10; i++){
+    adrKendaraan pk[12];
+    for (int i = 0; i < 12; i++){
         pk[i] = allocateKendaraan(dataKendaraan[i]);
         insertLastKendaraan(LK, pk[i]);
     }
 
-    // 20 Data Dummy Servis (urutan tanggal kronologis, ID WO seimbang untuk BST)
+    // 20 + 1 Data Dummy Servis (urutan tanggal kronologis, ID WO seimbang untuk BST)
     Servis dataServis[20] = {
         {1010, "MESIN",       250000, 180000, "SELESAI", "2026-01-12"},
         {1005, "BODY",        300000, 220000, "SELESAI", "2026-02-05"},

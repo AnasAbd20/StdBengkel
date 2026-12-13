@@ -122,18 +122,15 @@ void hapusKendaraanByPlat(ListKendaraan &LK, ListServis &LS, BSTWorkOrder &treeW
 void hapusMekanikById(ListMekanik &LM, ListServis &LS, BSTWorkOrder &treeWO, string idMekanik);
 /* IS: LM, LS, dan BST saling sesuai.
    FS: Mekanik sesuai beserta servis dan indeks WO-nya dihapus. */
+void removeIndexedService(ListServis &LS, BSTWorkOrder &treeWO, adrServis target);
+/* IS: LS dan treeWO terinisialisasi serta saling sinkron; target menunjuk simpul valid di dalam LS.
+   FS: Indeks target->info.idWorkOrder dihapus dari treeWO, lalu simpul target dilepas dari LS dan memorinya dibebaskan.*/
 
 
-// Pencarian dan penghitungan servis
-adrServis lastServisByKendaraan(ListServis LS, string platNomor);
-/* IS: LS terinisialisasi.
-   FS: Servis paling belakang pada list untuk plat dikembalikan, atau nullptr. */
-int countServisByStatus(ListServis LS, string status);
-/* IS: LS terinisialisasi.
-   FS: Jumlah servis dengan status sesuai dikembalikan. */
+// Print
+void printServiceDetails(adrServis p);
+/* IS: p menunjuk simpul servis valid dengan relasi kendaraan dan mekanik yang valid.
+   FS: Rincian lengkap work order (ID, tanggal, kendaraan, mekanik, jenisrincian biaya, total, dan status) tercetak ke cout dalam bentuk tabel detail; data tetap.*/
 
-int countServisByBulan(ListServis LS, int bulan);
-/* IS: LS terinisialisasi.
-   FS: Jumlah servis pada bulan tersebut lintas tahun dikembalikan. */
 
 #endif // BENGKEL_H_INCLUDED
